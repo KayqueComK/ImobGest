@@ -7,6 +7,11 @@ dist/
 .env.*
 !.env.example
 
+# Pastas locais mantidas apenas fora do GitHub
+database/
+docs/
+specs/
+
 # Vercel e logs
 .vercel/
 *.log
