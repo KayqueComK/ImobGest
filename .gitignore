@@ -1,0 +1,16 @@
+# Dependências e builds
+node_modules/
+dist/
+
+# Variáveis de ambiente (nunca enviar chaves ao GitHub)
+.env
+.env.*
+!.env.example
+
+# Vercel e logs
+.vercel/
+*.log
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
