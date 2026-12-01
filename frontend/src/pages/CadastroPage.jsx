@@ -77,7 +77,7 @@ export default function CadastroPage() {
         {erro && (
           <div
             role="alert"
-            className="rounded-lg border border-[#F4C4C2] bg-[#FDECEB] px-3.5 py-2.5 text-sm text-[#9E2A2B]"
+            className="rounded-lg border border-danger-border bg-danger-bg px-3.5 py-2.5 text-sm text-danger-text"
           >
             {erro}
           </div>
@@ -86,7 +86,7 @@ export default function CadastroPage() {
         {sucesso && (
           <div
             role="status"
-            className="rounded-lg border border-[#BFE3D3] bg-[#E7F4EE] px-3.5 py-2.5 text-sm text-[#165943]"
+            className="rounded-lg border border-success-border bg-success-bg px-3.5 py-2.5 text-sm text-success-text"
           >
             {sucesso}
           </div>

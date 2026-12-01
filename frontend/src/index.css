@@ -16,6 +16,25 @@
   --color-accent: #B85D3B;
   --color-ink: #1B2420;
   --color-ink-muted: #53615B;
+
+  /* Tokens semânticos para badges, alertas e ações destrutivas/positivas */
+  --color-success-bg: #E7F4EE;
+  --color-success-bg-hover: #D5ECDF;
+  --color-success-text: #165943;
+  --color-success-border: #BFE3D3;
+
+  --color-warning-bg: #FEF5E6;
+  --color-warning-text: #92530E;
+  --color-warning-border: #F5D9A6;
+
+  --color-neutral-bg: #EFECE6;
+  --color-neutral-text: #4F5753;
+  --color-neutral-border: #DDD7CC;
+
+  --color-danger-bg: #FDECEB;
+  --color-danger-text: #9E2A2B;
+  --color-danger-hover: #7D2122;
+  --color-danger-border: #F4C4C2;
 }
 
 @layer base {
@@ -46,6 +65,12 @@
   textarea:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse {
+    animation: none;
   }
 }
 

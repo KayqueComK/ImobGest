@@ -67,16 +67,16 @@ export default function UsuariosAdminPage() {
               <tbody className="divide-y divide-border">
                 {perfis.map((pessoa) => (
                   <tr key={pessoa.id_perfil} className="hover:bg-canvas/50">
-                    <td className="tabular-nums px-4 py-3.5 text-ink-muted">
+                    <td className="tabular-nums px-4 py-3.5 whitespace-nowrap text-ink-muted">
                       #{pessoa.id_perfil}
                     </td>
                     <td className="px-4 py-3.5 font-semibold text-ink">
                       {pessoa.nome}
                     </td>
-                    <td className="px-4 py-3.5">
+                    <td className="px-4 py-3.5 whitespace-nowrap">
                       <BadgeStatus status={pessoa.perfil} />
                     </td>
-                    <td className="tabular-nums px-4 py-3.5 text-ink-muted">
+                    <td className="tabular-nums px-4 py-3.5 whitespace-nowrap text-ink-muted">
                       {formatarData(pessoa.created_at)}
                     </td>
                   </tr>

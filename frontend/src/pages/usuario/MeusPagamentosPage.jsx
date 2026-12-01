@@ -92,7 +92,7 @@ export default function MeusPagamentosPage() {
               <dt className="text-xs font-medium text-ink-muted">
                 Total já pago (histórico)
               </dt>
-              <dd className="tabular-nums mt-1.5 text-2xl font-semibold text-[#165943]">
+              <dd className="tabular-nums mt-1.5 text-2xl font-semibold text-success-text">
                 {formatarMoeda(totalPago)}
               </dd>
             </div>
@@ -133,16 +133,16 @@ export default function MeusPagamentosPage() {
                           Locação #{pag.id_locacao}
                         </p>
                       </td>
-                      <td className="tabular-nums px-4 py-3.5 font-semibold text-ink">
+                      <td className="tabular-nums px-4 py-3.5 whitespace-nowrap font-semibold text-ink">
                         {formatarMoeda(pag.valor)}
                       </td>
-                      <td className="tabular-nums px-4 py-3.5 text-ink-muted">
+                      <td className="tabular-nums px-4 py-3.5 whitespace-nowrap text-ink-muted">
                         {formatarData(pag.data_vencimento)}
                       </td>
-                      <td className="tabular-nums px-4 py-3.5 text-ink-muted">
+                      <td className="tabular-nums px-4 py-3.5 whitespace-nowrap text-ink-muted">
                         {formatarData(pag.data_pagamento)}
                       </td>
-                      <td className="px-4 py-3.5">
+                      <td className="px-4 py-3.5 whitespace-nowrap">
                         <BadgeStatus status={pag.status} />
                       </td>
                     </tr>

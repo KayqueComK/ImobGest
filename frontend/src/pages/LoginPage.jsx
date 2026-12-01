@@ -52,7 +52,7 @@ export default function LoginPage() {
         {erro && (
           <div
             role="alert"
-            className="rounded-lg border border-[#F4C4C2] bg-[#FDECEB] px-3.5 py-2.5 text-sm text-[#9E2A2B]"
+            className="rounded-lg border border-danger-border bg-danger-bg px-3.5 py-2.5 text-sm text-danger-text"
           >
             {erro}
           </div>

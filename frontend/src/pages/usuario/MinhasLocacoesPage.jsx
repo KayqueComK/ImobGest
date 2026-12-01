@@ -56,7 +56,7 @@ export default function MinhasLocacoesPage() {
             <tbody className="divide-y divide-border">
               {locacoes.map((locacao) => (
                 <tr key={locacao.id_locacao} className="hover:bg-canvas/50">
-                  <td className="tabular-nums px-4 py-3.5 text-ink-muted">
+                  <td className="tabular-nums px-4 py-3.5 whitespace-nowrap text-ink-muted">
                     #{locacao.id_locacao}
                   </td>
                   <td className="px-4 py-3.5">
@@ -67,16 +67,16 @@ export default function MinhasLocacoesPage() {
                       {locacao.imoveis?.tipos_imoveis?.nome || '—'}
                     </p>
                   </td>
-                  <td className="tabular-nums px-4 py-3.5 text-ink-muted">
+                  <td className="tabular-nums px-4 py-3.5 whitespace-nowrap text-ink-muted">
                     {formatarData(locacao.data_inicio)}
                   </td>
-                  <td className="tabular-nums px-4 py-3.5 text-ink-muted">
+                  <td className="tabular-nums px-4 py-3.5 whitespace-nowrap text-ink-muted">
                     {locacao.data_fim ? formatarData(locacao.data_fim) : 'Indeterminado'}
                   </td>
-                  <td className="tabular-nums px-4 py-3.5 font-semibold text-ink">
+                  <td className="tabular-nums px-4 py-3.5 whitespace-nowrap font-semibold text-ink">
                     {formatarMoeda(locacao.valor_mensal)}
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="px-4 py-3.5 whitespace-nowrap">
                     <BadgeStatus status={locacao.status} />
                   </td>
                 </tr>

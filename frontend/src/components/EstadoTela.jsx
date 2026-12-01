@@ -36,7 +36,7 @@ export default function EstadoTela({
     return (
       <div
         role="alert"
-        className="rounded-xl border border-[#F4C4C2] bg-[#FDECEB] p-6 text-[#9E2A2B]"
+        className="rounded-xl border border-danger-border bg-danger-bg p-6 text-danger-text"
       >
         <div className="flex items-start gap-3">
           <svg
@@ -57,7 +57,7 @@ export default function EstadoTela({
             <h2 className="text-base font-semibold">
               {titulo || 'Não foi possível carregar os dados'}
             </h2>
-            <p className="text-sm text-[#7D2122]">
+            <p className="text-sm text-danger-hover">
               {mensagem || 'Ocorreu uma falha na comunicação com o servidor.'}
             </p>
             {aoTentarNovamente && (
@@ -65,7 +65,7 @@ export default function EstadoTela({
                 <button
                   type="button"
                   onClick={aoTentarNovamente}
-                  className="inline-flex items-center rounded-lg bg-[#9E2A2B] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#7D2122]"
+                  className="inline-flex items-center rounded-lg bg-danger-text px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-danger-hover"
                 >
                   Tentar novamente
                 </button>

@@ -151,7 +151,7 @@ export default function PagamentosAdminPage() {
       {!consultaLocacoes.isPending && locacoes.length === 0 && (
         <div
           role="status"
-          className="rounded-lg border border-[#F5D9A6] bg-[#FEF5E6] px-4 py-3 text-sm text-[#92530E]"
+          className="rounded-lg border border-warning-border bg-warning-bg px-4 py-3 text-sm text-warning-text"
         >
           Para lançar pagamentos, primeiro registre ao menos uma locação em{' '}
           <Link to="/admin/locacoes" className="font-semibold underline">
@@ -164,7 +164,7 @@ export default function PagamentosAdminPage() {
       {mensagemSucesso && (
         <div
           role="status"
-          className="flex items-center justify-between gap-3 rounded-lg border border-[#BFE3D3] bg-[#E7F4EE] px-4 py-3 text-sm font-medium text-[#165943]"
+          className="flex items-center justify-between gap-3 rounded-lg border border-success-border bg-success-bg px-4 py-3 text-sm font-medium text-success-text"
         >
           <span>{mensagemSucesso}</span>
           <button
@@ -180,7 +180,7 @@ export default function PagamentosAdminPage() {
       {erroAcaoRapida && (
         <div
           role="alert"
-          className="rounded-lg border border-[#F4C4C2] bg-[#FDECEB] px-4 py-3 text-sm text-[#9E2A2B]"
+          className="rounded-lg border border-danger-border bg-danger-bg px-4 py-3 text-sm text-danger-text"
         >
           {erroAcaoRapida}
         </div>
@@ -267,19 +267,19 @@ export default function PagamentosAdminPage() {
                           {pag.id_locacao}
                         </p>
                       </td>
-                      <td className="tabular-nums px-4 py-3.5 font-semibold text-ink">
+                      <td className="tabular-nums px-4 py-3.5 whitespace-nowrap font-semibold text-ink">
                         {formatarMoeda(pag.valor)}
                       </td>
-                      <td className="tabular-nums px-4 py-3.5 text-ink-muted">
+                      <td className="tabular-nums px-4 py-3.5 whitespace-nowrap text-ink-muted">
                         {formatarData(pag.data_vencimento)}
                       </td>
-                      <td className="tabular-nums px-4 py-3.5 text-ink-muted">
+                      <td className="tabular-nums px-4 py-3.5 whitespace-nowrap text-ink-muted">
                         {formatarData(pag.data_pagamento)}
                       </td>
-                      <td className="px-4 py-3.5">
+                      <td className="px-4 py-3.5 whitespace-nowrap">
                         <BadgeStatus status={pag.status} />
                       </td>
-                      <td className="px-4 py-3.5 text-right">
+                      <td className="px-4 py-3.5 text-right whitespace-nowrap">
                         <div className="inline-flex flex-wrap items-center justify-end gap-2">
                           {pag.status !== 'pago' && (
                             <button
@@ -288,7 +288,7 @@ export default function PagamentosAdminPage() {
                               onClick={() =>
                                 mutacaoMarcarPago.mutate(pag.id_pagamento_aluguel)
                               }
-                              className="rounded-md border border-[#BFE3D3] bg-[#E7F4EE] px-2.5 py-1 text-xs font-semibold text-[#165943] transition-colors hover:bg-[#D5ECDF] disabled:opacity-60"
+                              className="rounded-md border border-success-border bg-success-bg px-3 py-1.5 text-xs font-semibold text-success-text transition-colors hover:bg-success-bg-hover disabled:opacity-60"
                             >
                               Marcar pago
                             </button>
@@ -296,7 +296,7 @@ export default function PagamentosAdminPage() {
                           <button
                             type="button"
                             onClick={() => abrirEdicao(pag)}
-                            className="rounded-md border border-border px-2.5 py-1 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
+                            className="rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
                           >
                             Editar
                           </button>
@@ -306,7 +306,7 @@ export default function PagamentosAdminPage() {
                               setErroExclusao('')
                               setItemParaExcluir(pag)
                             }}
-                            className="rounded-md border border-[#F4C4C2] px-2.5 py-1 text-xs font-semibold text-[#9E2A2B] transition-colors hover:bg-[#FDECEB]"
+                            className="rounded-md border border-danger-border px-3 py-1.5 text-xs font-semibold text-danger-text transition-colors hover:bg-danger-bg"
                           >
                             Excluir
                           </button>

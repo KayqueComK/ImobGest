@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 
@@ -100,6 +100,19 @@ export default function Layout() {
   const [saindo, setSaindo] = useState(false)
 
   const itensNavegacao = ehAdmin ? ITENS_ADMIN : ITENS_USUARIO
+
+  useEffect(() => {
+    if (!menuAberto) return undefined
+
+    function handleKeyDown(evento) {
+      if (evento.key === 'Escape') {
+        setMenuAberto(false)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [menuAberto])
 
   async function handleSair() {
     setSaindo(true)
@@ -216,6 +229,13 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen bg-canvas lg:flex">
+      <a
+        href="#conteudo-principal"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      >
+        Pular para o conteúdo principal
+      </a>
+
       {/* Barra superior no celular/tablet */}
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-border bg-sidebar px-4 py-3 text-sidebar-text lg:hidden">
         <div className="flex items-center gap-2.5">
@@ -274,6 +294,9 @@ export default function Layout() {
       {menuAberto && (
         <div
           id="menu-lateral-mobile"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu de navegação"
           className="fixed inset-0 z-40 flex lg:hidden"
         >
           <div
@@ -292,7 +315,11 @@ export default function Layout() {
       </aside>
 
       {/* Área principal onde as rotas filhas são renderizadas via <Outlet /> */}
-      <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8">
+      <main
+        id="conteudo-principal"
+        tabIndex={-1}
+        className="min-w-0 flex-1 px-4 py-6 focus:outline-none sm:px-8 sm:py-8"
+      >
         <div className="mx-auto max-w-6xl">
           <Outlet />
         </div>

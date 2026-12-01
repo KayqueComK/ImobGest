@@ -1,6 +1,6 @@
 # Relatório de Progresso — ImobGest
 
-> Resumo detalhado de tudo o que foi planejado, implementado, validado e enviado ao GitHub até o momento (**Etapas 1 e 2 concluídas**).
+> Resumo detalhado de tudo o que foi planejado, implementado, validado e enviado ao GitHub até o momento (**Etapas 1, 2, 3 e preparação/polimento da Etapa 4 concluídas**).
 
 ---
 
@@ -10,9 +10,9 @@
 | :--- | :--- | :---: |
 | **Concepção** | Visão do produto, perfis, modelo de dados, matriz de permissões, rotas, arquitetura e checklist (Prompts 1 e 2) | Concluída |
 | **Etapa 1** | Documentação (`docs/`, `specs/`), `.gitignore`, `database/schema.sql` e criação/validação do banco no Supabase via MCP | Concluída |
-| **Etapa 2** | Projeto React + Vite (JS) + Tailwind v4, `/impeccable`, `docs/design.md`, `services/`, `AuthContext`, rotas protegidas, `Layout` com `Outlet`, Login, Cadastro e 404 | Concluída e testada |
-| **Etapa 3** | CRUDs administrativos (Tipos, Imóveis, Locações, Pagamentos, Usuários), Dashboard e Área do Usuário com TanStack Query | Pendente |
-| **Etapa 4** | Auditoria/polimento `/impeccable`, `frontend/vercel.json`, `README.md`, deploy na Vercel e URLs no Supabase Auth | Pendente |
+| **Etapa 2** | Projeto React + Vite (JS) + Tailwind v4, `/impeccable`, `docs/design.md`, `services/`, `AuthContext`, rotas protegidas, `Layout` com `Outlet`, Login, Cadastro e 404 | Concluída |
+| **Etapa 3** | CRUDs administrativos (Tipos, Imóveis, Locações, Pagamentos, Usuários), Dashboard e Área do Usuário com TanStack Query | Concluída |
+| **Etapa 4** | Auditoria/polimento `/impeccable`, `frontend/vercel.json`, `manualChunks` e `README.md` concluídos; publicação final no painel da Vercel pendente | Em finalização |
 
 ---
 
@@ -94,27 +94,17 @@ Arquivos criados na raiz e em `docs/` / `specs/`:
 
 ---
 
-## 5. Próximos Passos
+## 5. Etapas 3 e 4 Realizadas
 
 ### Etapa 3 — CRUDs, Área do Usuário e TanStack Query
-1. Definir/promover a conta administradora (`admin`) no banco de dados (e manter uma conta `usuario` para testes).
-2. Criar os serviços em `frontend/src/services/` para `perfis`, `tipos_imoveis`, `imoveis`, `locacoes` e `pagamentos_alugueis`.
-3. Criar componentes reutilizáveis de apoio (ex.: badge de status, modal de confirmação de exclusão e formulários únicos para criar/editar).
-4. Implementar as telas administrativas com `useQuery`, `useMutation` e `invalidateQueries` + os 4 estados (Loading, Erro com *"Tentar novamente"*, Vazio e Sucesso):
-   - Dashboard (`/admin`)
-   - Tipos de Imóveis (`/admin/tipos-imoveis`)
-   - Imóveis (`/admin/imoveis`)
-   - Locações (`/admin/locacoes`)
-   - Pagamentos (`/admin/pagamentos`)
-   - Usuários (`/admin/usuarios`)
-5. Implementar a Área do Usuário comum (somente leitura):
-   - Minha Área (`/minha-area`)
-   - Imóveis (`/imoveis`)
-   - Minhas Locações (`/minhas-locacoes`)
-   - Meus Pagamentos (`/meus-pagamentos`)
+- Camada de serviços completa (`perfisService.js`, `tiposImoveisService.js`, `imoveisService.js`, `locacoesService.js`, `pagamentosService.js`) e utilitários (`utils/formatadores.js`).
+- Componentes reutilizáveis (`BadgeStatus.jsx`, `CabecalhoPagina.jsx`, `FiltroStatus.jsx`, `ModalConfirmacao.jsx`) e formulários únicos para criar/editar (`FormularioTipoImovel.jsx`, `FormularioImovel.jsx`, `FormularioLocacao.jsx`, `FormularioPagamento.jsx`).
+- Todas as páginas da Área Administrativa (`/admin`, `/admin/tipos-imoveis`, `/admin/imoveis`, `/admin/locacoes`, `/admin/pagamentos`, `/admin/usuarios`) e da Área do Usuário Comum (`/minha-area`, `/imoveis`, `/minhas-locacoes`, `/meus-pagamentos`) implementadas com `useQuery`, `useMutation`, `invalidateQueries` e os 4 estados de tela.
+- Adicionado `frontend/public/favicon.svg` em `frontend/index.html`.
 
-### Etapa 4 — Polimento `/impeccable`, GitHub e Deploy na Vercel
-1. Revisão final de responsividade, contraste, acessibilidade e `favicon`.
-2. Criar `frontend/vercel.json` com rewrite de todas as rotas para `/index.html`.
-3. Atualizar `README.md` na raiz do projeto.
-4. Publicar na Vercel (`Root Directory = frontend`, preset Vite, variáveis `VITE_` no painel) e cadastrar a URL final no Authentication do Supabase.
+### Etapa 4 — Polimento `/impeccable`, `vercel.json` e Documentação Final
+- Tokens semânticos (`success-*`, `warning-*`, `neutral-*`, `danger-*`) e suporte a `prefers-reduced-motion` em `frontend/src/index.css`.
+- Polimento de acessibilidade e responsividade: link *"Pular para o conteúdo principal"*, fechamento do drawer mobile por `Escape` e `role="dialog"`, botões de ação em tabelas com maior área de toque e `whitespace-nowrap` nas colunas numéricas/status.
+- Separação de chunks em `frontend/vite.config.js` (`vendor-react`, `vendor-query`, `vendor-supabase`).
+- Criado `frontend/vercel.json` para rewrite SPA (`/index.html`) e `README.md` na raiz do repositório.
+- **Ação final do estudante:** publicar o projeto na Vercel (`Root Directory = frontend`, variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`) e cadastrar o domínio final em **Authentication → URL Configuration** no Supabase.

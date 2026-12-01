@@ -150,7 +150,7 @@ export default function LocacoesAdminPage() {
         faltaPreRequisito && (
           <div
             role="status"
-            className="rounded-lg border border-[#F5D9A6] bg-[#FEF5E6] px-4 py-3 text-sm text-[#92530E]"
+            className="rounded-lg border border-warning-border bg-warning-bg px-4 py-3 text-sm text-warning-text"
           >
             Para criar uma locação é necessário ter pelo menos um imóvel em{' '}
             <Link to="/admin/imoveis" className="font-semibold underline">
@@ -167,7 +167,7 @@ export default function LocacoesAdminPage() {
       {mensagemSucesso && (
         <div
           role="status"
-          className="flex items-center justify-between gap-3 rounded-lg border border-[#BFE3D3] bg-[#E7F4EE] px-4 py-3 text-sm font-medium text-[#165943]"
+          className="flex items-center justify-between gap-3 rounded-lg border border-success-border bg-success-bg px-4 py-3 text-sm font-medium text-success-text"
         >
           <span>{mensagemSucesso}</span>
           <button
@@ -264,22 +264,22 @@ export default function LocacoesAdminPage() {
                       <td className="px-4 py-3.5 font-medium text-ink">
                         {locacao.inquilino?.nome || '—'}
                       </td>
-                      <td className="tabular-nums px-4 py-3.5 text-ink-muted">
+                      <td className="tabular-nums px-4 py-3.5 whitespace-nowrap text-ink-muted">
                         {formatarData(locacao.data_inicio)} até{' '}
                         {locacao.data_fim ? formatarData(locacao.data_fim) : 'Indeterminado'}
                       </td>
-                      <td className="tabular-nums px-4 py-3.5 font-medium text-ink">
+                      <td className="tabular-nums px-4 py-3.5 whitespace-nowrap font-medium text-ink">
                         {formatarMoeda(locacao.valor_mensal)}
                       </td>
-                      <td className="px-4 py-3.5">
+                      <td className="px-4 py-3.5 whitespace-nowrap">
                         <BadgeStatus status={locacao.status} />
                       </td>
-                      <td className="px-4 py-3.5 text-right">
+                      <td className="px-4 py-3.5 text-right whitespace-nowrap">
                         <div className="inline-flex items-center gap-2">
                           <button
                             type="button"
                             onClick={() => abrirEdicao(locacao)}
-                            className="rounded-md border border-border px-2.5 py-1 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
+                            className="rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
                           >
                             Editar
                           </button>
@@ -289,7 +289,7 @@ export default function LocacoesAdminPage() {
                               setErroExclusao('')
                               setItemParaExcluir(locacao)
                             }}
-                            className="rounded-md border border-[#F4C4C2] px-2.5 py-1 text-xs font-semibold text-[#9E2A2B] transition-colors hover:bg-[#FDECEB]"
+                            className="rounded-md border border-danger-border px-3 py-1.5 text-xs font-semibold text-danger-text transition-colors hover:bg-danger-bg"
                           >
                             Excluir
                           </button>

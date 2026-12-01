@@ -98,7 +98,7 @@ export default function TiposImoveisPage() {
       {mensagemSucesso && (
         <div
           role="status"
-          className="flex items-center justify-between gap-3 rounded-lg border border-[#BFE3D3] bg-[#E7F4EE] px-4 py-3 text-sm font-medium text-[#165943]"
+          className="flex items-center justify-between gap-3 rounded-lg border border-success-border bg-success-bg px-4 py-3 text-sm font-medium text-success-text"
         >
           <span>{mensagemSucesso}</span>
           <button
@@ -169,15 +169,15 @@ export default function TiposImoveisPage() {
                   <td className="px-4 py-3.5 text-ink-muted">
                     {tipo.descricao || 'Sem descrição'}
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="px-4 py-3.5 whitespace-nowrap">
                     <BadgeStatus status={tipo.ativo ? 'ativo' : 'inativo_tipo'} />
                   </td>
-                  <td className="px-4 py-3.5 text-right">
+                  <td className="px-4 py-3.5 text-right whitespace-nowrap">
                     <div className="inline-flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => abrirEdicao(tipo)}
-                        className="rounded-md border border-border px-2.5 py-1 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
+                        className="rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
                       >
                         Editar
                       </button>
@@ -187,7 +187,7 @@ export default function TiposImoveisPage() {
                           setErroExclusao('')
                           setItemParaExcluir(tipo)
                         }}
-                        className="rounded-md border border-[#F4C4C2] px-2.5 py-1 text-xs font-semibold text-[#9E2A2B] transition-colors hover:bg-[#FDECEB]"
+                        className="rounded-md border border-danger-border px-3 py-1.5 text-xs font-semibold text-danger-text transition-colors hover:bg-danger-bg"
                       >
                         Excluir
                       </button>

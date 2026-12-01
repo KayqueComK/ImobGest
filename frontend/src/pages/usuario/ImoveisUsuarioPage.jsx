@@ -105,15 +105,15 @@ export default function ImoveisUsuarioPage() {
                         <td className="px-4 py-3.5 text-ink-muted">
                           {imovel.tipos_imoveis?.nome || '—'}
                         </td>
-                        <td className="tabular-nums px-4 py-3.5 font-medium text-ink">
+                        <td className="tabular-nums px-4 py-3.5 whitespace-nowrap font-medium text-ink">
                           {formatarMoeda(imovel.valor)}
                         </td>
-                        <td className="px-4 py-3.5 text-xs text-ink-muted">
+                        <td className="px-4 py-3.5 whitespace-nowrap text-xs text-ink-muted">
                           {pertenceAoUsuario
                             ? 'Vinculado à sua locação'
                             : 'Disponível no catálogo'}
                         </td>
-                        <td className="px-4 py-3.5">
+                        <td className="px-4 py-3.5 whitespace-nowrap">
                           <BadgeStatus status={imovel.status} />
                         </td>
                       </tr>
