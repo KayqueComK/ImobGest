@@ -1,0 +1,348 @@
+import { useState } from 'react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { Link } from 'react-router-dom'
+import BadgeStatus from '../../components/BadgeStatus'
+import CabecalhoPagina from '../../components/CabecalhoPagina'
+import EstadoTela from '../../components/EstadoTela'
+import FiltroStatus from '../../components/FiltroStatus'
+import ModalConfirmacao from '../../components/ModalConfirmacao'
+import FormularioPagamento from '../../components/formularios/FormularioPagamento'
+import { listarLocacoes } from '../../services/locacoesService'
+import {
+  atualizarPagamento,
+  criarPagamento,
+  excluirPagamento,
+  listarPagamentos,
+  marcarPagamentoComoPago,
+} from '../../services/pagamentosService'
+import {
+  dataHojeIso,
+  formatarData,
+  formatarMoeda,
+  traduzirErroBanco,
+} from '../../utils/formatadores'
+
+export default function PagamentosAdminPage() {
+  const queryClient = useQueryClient()
+
+  const [filtroStatus, setFiltroStatus] = useState('todos')
+  const [formularioAberto, setFormularioAberto] = useState(false)
+  const [itemEmEdicao, setItemEmEdicao] = useState(null)
+  const [itemParaExcluir, setItemParaExcluir] = useState(null)
+  const [mensagemSucesso, setMensagemSucesso] = useState('')
+  const [erroFormulario, setErroFormulario] = useState('')
+  const [erroExclusao, setErroExclusao] = useState('')
+  const [erroAcaoRapida, setErroAcaoRapida] = useState('')
+
+  const consultaPagamentos = useQuery({
+    queryKey: ['pagamentos'],
+    queryFn: listarPagamentos,
+  })
+
+  const consultaLocacoes = useQuery({
+    queryKey: ['locacoes'],
+    queryFn: listarLocacoes,
+  })
+
+  const mutacaoSalvar = useMutation({
+    mutationFn: (dados) =>
+      itemEmEdicao
+        ? atualizarPagamento(itemEmEdicao.id_pagamento_aluguel, dados)
+        : criarPagamento(dados),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['pagamentos'] })
+      setMensagemSucesso(
+        itemEmEdicao
+          ? 'Pagamento atualizado com sucesso.'
+          : 'Pagamento lançado com sucesso.'
+      )
+      setFormularioAberto(false)
+      setItemEmEdicao(null)
+      setErroFormulario('')
+    },
+    onError: (erro) => {
+      setErroFormulario(traduzirErroBanco(erro))
+    },
+  })
+
+  const mutacaoMarcarPago = useMutation({
+    mutationFn: (id) => marcarPagamentoComoPago(id, dataHojeIso()),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['pagamentos'] })
+      setErroAcaoRapida('')
+      setMensagemSucesso('Pagamento marcado como pago na data de hoje.')
+    },
+    onError: (erro) => {
+      setErroAcaoRapida(traduzirErroBanco(erro))
+    },
+  })
+
+  const mutacaoExcluir = useMutation({
+    mutationFn: (id) => excluirPagamento(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['pagamentos'] })
+      setMensagemSucesso('Lançamento de pagamento excluído com sucesso.')
+      setItemParaExcluir(null)
+      setErroExclusao('')
+    },
+    onError: (erro) => {
+      setErroExclusao(traduzirErroBanco(erro))
+    },
+  })
+
+  function abrirNovo() {
+    setItemEmEdicao(null)
+    setErroFormulario('')
+    setMensagemSucesso('')
+    setFormularioAberto(true)
+  }
+
+  function abrirEdicao(pagamento) {
+    setItemEmEdicao(pagamento)
+    setErroFormulario('')
+    setMensagemSucesso('')
+    setFormularioAberto(true)
+  }
+
+  const pagamentos = consultaPagamentos.data || []
+  const locacoes = consultaLocacoes.data || []
+
+  const pagamentosFiltrados =
+    filtroStatus === 'todos'
+      ? pagamentos
+      : pagamentos.filter((pag) => pag.status === filtroStatus)
+
+  const opcoesFiltro = [
+    { valor: 'todos', label: 'Todos', quantidade: pagamentos.length },
+    {
+      valor: 'pendente',
+      label: 'Pendentes',
+      quantidade: pagamentos.filter((p) => p.status === 'pendente').length,
+    },
+    {
+      valor: 'atrasado',
+      label: 'Atrasados',
+      quantidade: pagamentos.filter((p) => p.status === 'atrasado').length,
+    },
+    {
+      valor: 'pago',
+      label: 'Pagos',
+      quantidade: pagamentos.filter((p) => p.status === 'pago').length,
+    },
+  ]
+
+  return (
+    <section className="space-y-6">
+      <CabecalhoPagina
+        titulo="Pagamentos de Aluguel"
+        descricao="Lance cobranças vinculadas às locações, acompanhe vencimentos e registre quitações."
+        acao={
+          <button
+            type="button"
+            disabled={locacoes.length === 0}
+            onClick={abrirNovo}
+            className="inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            Lançar pagamento
+          </button>
+        }
+      />
+
+      {!consultaLocacoes.isPending && locacoes.length === 0 && (
+        <div
+          role="status"
+          className="rounded-lg border border-[#F5D9A6] bg-[#FEF5E6] px-4 py-3 text-sm text-[#92530E]"
+        >
+          Para lançar pagamentos, primeiro registre ao menos uma locação em{' '}
+          <Link to="/admin/locacoes" className="font-semibold underline">
+            Locações
+          </Link>
+          .
+        </div>
+      )}
+
+      {mensagemSucesso && (
+        <div
+          role="status"
+          className="flex items-center justify-between gap-3 rounded-lg border border-[#BFE3D3] bg-[#E7F4EE] px-4 py-3 text-sm font-medium text-[#165943]"
+        >
+          <span>{mensagemSucesso}</span>
+          <button
+            type="button"
+            onClick={() => setMensagemSucesso('')}
+            className="text-xs font-semibold underline"
+          >
+            Dispensar
+          </button>
+        </div>
+      )}
+
+      {erroAcaoRapida && (
+        <div
+          role="alert"
+          className="rounded-lg border border-[#F4C4C2] bg-[#FDECEB] px-4 py-3 text-sm text-[#9E2A2B]"
+        >
+          {erroAcaoRapida}
+        </div>
+      )}
+
+      {formularioAberto && (
+        <FormularioPagamento
+          itemEmEdicao={itemEmEdicao}
+          locacoes={locacoes}
+          aoSalvar={(dados) => mutacaoSalvar.mutateAsync(dados)}
+          aoCancelar={() => {
+            setFormularioAberto(false)
+            setItemEmEdicao(null)
+            setErroFormulario('')
+          }}
+          enviando={mutacaoSalvar.isPending}
+          erroExterno={erroFormulario}
+        />
+      )}
+
+      {consultaPagamentos.isPending ? (
+        <EstadoTela tipo="loading" mensagem="Carregando lançamentos financeiros..." />
+      ) : consultaPagamentos.isError ? (
+        <EstadoTela
+          tipo="erro"
+          titulo="Não foi possível carregar os pagamentos"
+          mensagem={traduzirErroBanco(consultaPagamentos.error)}
+          aoTentarNovamente={() => consultaPagamentos.refetch()}
+        />
+      ) : pagamentos.length === 0 ? (
+        <EstadoTela
+          tipo="vazio"
+          titulo="Nenhum pagamento lançado"
+          mensagem="Registre a primeira cobrança vinculada a um contrato de locação."
+          acaoExtra={
+            locacoes.length > 0 &&
+            !formularioAberto && (
+              <button
+                type="button"
+                onClick={abrirNovo}
+                className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+              >
+                Lançar primeiro pagamento
+              </button>
+            )
+          }
+        />
+      ) : (
+        <div className="space-y-4">
+          <FiltroStatus
+            opcoes={opcoesFiltro}
+            valorAtual={filtroStatus}
+            aoMudar={setFiltroStatus}
+          />
+
+          {pagamentosFiltrados.length === 0 ? (
+            <EstadoTela
+              tipo="vazio"
+              titulo="Nenhum pagamento neste filtro"
+              mensagem="Não existem lançamentos com o status selecionado."
+            />
+          ) : (
+            <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+              <table className="w-full border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-border bg-surface-muted/60 text-xs font-semibold text-ink-muted">
+                    <th className="px-4 py-3">Imóvel / Inquilino</th>
+                    <th className="px-4 py-3">Valor</th>
+                    <th className="px-4 py-3">Vencimento</th>
+                    <th className="px-4 py-3">Data do pagamento</th>
+                    <th className="px-4 py-3">Status</th>
+                    <th className="px-4 py-3 text-right">Ações</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {pagamentosFiltrados.map((pag) => (
+                    <tr key={pag.id_pagamento_aluguel} className="hover:bg-canvas/50">
+                      <td className="px-4 py-3.5">
+                        <p className="font-semibold text-ink">
+                          {pag.locacoes?.imoveis?.endereco || 'Imóvel'}
+                        </p>
+                        <p className="text-xs text-ink-muted">
+                          Inquilino: {pag.locacoes?.inquilino?.nome || '—'} · Locação #
+                          {pag.id_locacao}
+                        </p>
+                      </td>
+                      <td className="tabular-nums px-4 py-3.5 font-semibold text-ink">
+                        {formatarMoeda(pag.valor)}
+                      </td>
+                      <td className="tabular-nums px-4 py-3.5 text-ink-muted">
+                        {formatarData(pag.data_vencimento)}
+                      </td>
+                      <td className="tabular-nums px-4 py-3.5 text-ink-muted">
+                        {formatarData(pag.data_pagamento)}
+                      </td>
+                      <td className="px-4 py-3.5">
+                        <BadgeStatus status={pag.status} />
+                      </td>
+                      <td className="px-4 py-3.5 text-right">
+                        <div className="inline-flex flex-wrap items-center justify-end gap-2">
+                          {pag.status !== 'pago' && (
+                            <button
+                              type="button"
+                              disabled={mutacaoMarcarPago.isPending}
+                              onClick={() =>
+                                mutacaoMarcarPago.mutate(pag.id_pagamento_aluguel)
+                              }
+                              className="rounded-md border border-[#BFE3D3] bg-[#E7F4EE] px-2.5 py-1 text-xs font-semibold text-[#165943] transition-colors hover:bg-[#D5ECDF] disabled:opacity-60"
+                            >
+                              Marcar pago
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => abrirEdicao(pag)}
+                            className="rounded-md border border-border px-2.5 py-1 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
+                          >
+                            Editar
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setErroExclusao('')
+                              setItemParaExcluir(pag)
+                            }}
+                            className="rounded-md border border-[#F4C4C2] px-2.5 py-1 text-xs font-semibold text-[#9E2A2B] transition-colors hover:bg-[#FDECEB]"
+                          >
+                            Excluir
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
+
+      <ModalConfirmacao
+        aberto={Boolean(itemParaExcluir)}
+        titulo="Excluir lançamento de pagamento"
+        mensagem={
+          itemParaExcluir
+            ? `Tem certeza que deseja excluir o pagamento de ${formatarMoeda(
+                itemParaExcluir.valor
+              )} com vencimento em ${formatarData(itemParaExcluir.data_vencimento)}?`
+            : ''
+        }
+        erro={erroExclusao}
+        carregando={mutacaoExcluir.isPending}
+        aoConfirmar={() => {
+          if (itemParaExcluir) {
+            mutacaoExcluir.mutate(itemParaExcluir.id_pagamento_aluguel)
+          }
+        }}
+        aoCancelar={() => {
+          setItemParaExcluir(null)
+          setErroExclusao('')
+        }}
+      />
+    </section>
+  )
+}

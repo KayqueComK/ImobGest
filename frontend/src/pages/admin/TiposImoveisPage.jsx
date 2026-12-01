@@ -1,0 +1,225 @@
+import { useState } from 'react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import BadgeStatus from '../../components/BadgeStatus'
+import CabecalhoPagina from '../../components/CabecalhoPagina'
+import EstadoTela from '../../components/EstadoTela'
+import ModalConfirmacao from '../../components/ModalConfirmacao'
+import FormularioTipoImovel from '../../components/formularios/FormularioTipoImovel'
+import {
+  atualizarTipoImovel,
+  criarTipoImovel,
+  excluirTipoImovel,
+  listarTiposImoveis,
+} from '../../services/tiposImoveisService'
+import { traduzirErroBanco } from '../../utils/formatadores'
+
+export default function TiposImoveisPage() {
+  const queryClient = useQueryClient()
+
+  // Estados locais para formulário único (criar/editar), confirmação de exclusão e feedback
+  const [formularioAberto, setFormularioAberto] = useState(false)
+  const [itemEmEdicao, setItemEmEdicao] = useState(null)
+  const [itemParaExcluir, setItemParaExcluir] = useState(null)
+  const [mensagemSucesso, setMensagemSucesso] = useState('')
+  const [erroFormulario, setErroFormulario] = useState('')
+  const [erroExclusao, setErroExclusao] = useState('')
+
+  const consulta = useQuery({
+    queryKey: ['tipos_imoveis'],
+    queryFn: listarTiposImoveis,
+  })
+
+  const mutacaoSalvar = useMutation({
+    mutationFn: (dados) =>
+      itemEmEdicao
+        ? atualizarTipoImovel(itemEmEdicao.id_tipo_imovel, dados)
+        : criarTipoImovel(dados),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['tipos_imoveis'] })
+      setMensagemSucesso(
+        itemEmEdicao
+          ? 'Tipo de imóvel atualizado com sucesso.'
+          : 'Tipo de imóvel cadastrado com sucesso.'
+      )
+      setFormularioAberto(false)
+      setItemEmEdicao(null)
+      setErroFormulario('')
+    },
+    onError: (erro) => {
+      setErroFormulario(traduzirErroBanco(erro))
+    },
+  })
+
+  const mutacaoExcluir = useMutation({
+    mutationFn: (id) => excluirTipoImovel(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['tipos_imoveis'] })
+      setMensagemSucesso('Tipo de imóvel excluído com sucesso.')
+      setItemParaExcluir(null)
+      setErroExclusao('')
+    },
+    onError: (erro) => {
+      setErroExclusao(traduzirErroBanco(erro))
+    },
+  })
+
+  function abrirNovo() {
+    setItemEmEdicao(null)
+    setErroFormulario('')
+    setMensagemSucesso('')
+    setFormularioAberto(true)
+  }
+
+  function abrirEdicao(tipo) {
+    setItemEmEdicao(tipo)
+    setErroFormulario('')
+    setMensagemSucesso('')
+    setFormularioAberto(true)
+  }
+
+  const tipos = consulta.data || []
+
+  return (
+    <section className="space-y-6">
+      <CabecalhoPagina
+        titulo="Tipos de Imóveis"
+        descricao="Gerencie as categorias usadas para classificar os imóveis cadastrados."
+        acao={
+          <button
+            type="button"
+            onClick={abrirNovo}
+            className="inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+          >
+            Novo tipo de imóvel
+          </button>
+        }
+      />
+
+      {mensagemSucesso && (
+        <div
+          role="status"
+          className="flex items-center justify-between gap-3 rounded-lg border border-[#BFE3D3] bg-[#E7F4EE] px-4 py-3 text-sm font-medium text-[#165943]"
+        >
+          <span>{mensagemSucesso}</span>
+          <button
+            type="button"
+            onClick={() => setMensagemSucesso('')}
+            className="text-xs font-semibold underline"
+          >
+            Dispensar
+          </button>
+        </div>
+      )}
+
+      {formularioAberto && (
+        <FormularioTipoImovel
+          itemEmEdicao={itemEmEdicao}
+          aoSalvar={(dados) => mutacaoSalvar.mutateAsync(dados)}
+          aoCancelar={() => {
+            setFormularioAberto(false)
+            setItemEmEdicao(null)
+            setErroFormulario('')
+          }}
+          enviando={mutacaoSalvar.isPending}
+          erroExterno={erroFormulario}
+        />
+      )}
+
+      {consulta.isPending ? (
+        <EstadoTela tipo="loading" mensagem="Carregando tipos de imóveis..." />
+      ) : consulta.isError ? (
+        <EstadoTela
+          tipo="erro"
+          titulo="Não foi possível carregar os tipos de imóveis"
+          mensagem={traduzirErroBanco(consulta.error)}
+          aoTentarNovamente={() => consulta.refetch()}
+        />
+      ) : tipos.length === 0 ? (
+        <EstadoTela
+          tipo="vazio"
+          titulo="Nenhum tipo de imóvel cadastrado"
+          mensagem="Cadastre categorias como Casa, Apartamento, Sala Comercial ou Terreno para começar."
+          acaoExtra={
+            !formularioAberto && (
+              <button
+                type="button"
+                onClick={abrirNovo}
+                className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+              >
+                Cadastrar primeiro tipo
+              </button>
+            )
+          }
+        />
+      ) : (
+        <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+          <table className="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-border bg-surface-muted/60 text-xs font-semibold text-ink-muted">
+                <th className="px-4 py-3">Nome</th>
+                <th className="px-4 py-3">Descrição</th>
+                <th className="px-4 py-3">Situação</th>
+                <th className="px-4 py-3 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border">
+              {tipos.map((tipo) => (
+                <tr key={tipo.id_tipo_imovel} className="hover:bg-canvas/50">
+                  <td className="px-4 py-3.5 font-semibold text-ink">{tipo.nome}</td>
+                  <td className="px-4 py-3.5 text-ink-muted">
+                    {tipo.descricao || 'Sem descrição'}
+                  </td>
+                  <td className="px-4 py-3.5">
+                    <BadgeStatus status={tipo.ativo ? 'ativo' : 'inativo_tipo'} />
+                  </td>
+                  <td className="px-4 py-3.5 text-right">
+                    <div className="inline-flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => abrirEdicao(tipo)}
+                        className="rounded-md border border-border px-2.5 py-1 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
+                      >
+                        Editar
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setErroExclusao('')
+                          setItemParaExcluir(tipo)
+                        }}
+                        className="rounded-md border border-[#F4C4C2] px-2.5 py-1 text-xs font-semibold text-[#9E2A2B] transition-colors hover:bg-[#FDECEB]"
+                      >
+                        Excluir
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <ModalConfirmacao
+        aberto={Boolean(itemParaExcluir)}
+        titulo="Excluir tipo de imóvel"
+        mensagem={
+          itemParaExcluir
+            ? `Tem certeza que deseja excluir o tipo "${itemParaExcluir.nome}"? Caso existam imóveis vinculados a ele, o banco bloqueará a exclusão.`
+            : ''
+        }
+        erro={erroExclusao}
+        carregando={mutacaoExcluir.isPending}
+        aoConfirmar={() => {
+          if (itemParaExcluir) {
+            mutacaoExcluir.mutate(itemParaExcluir.id_tipo_imovel)
+          }
+        }}
+        aoCancelar={() => {
+          setItemParaExcluir(null)
+          setErroExclusao('')
+        }}
+      />
+    </section>
+  )
+}
