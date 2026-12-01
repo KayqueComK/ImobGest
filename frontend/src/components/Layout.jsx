@@ -1,0 +1,302 @@
+import { useState } from 'react'
+import { NavLink, Outlet } from 'react-router-dom'
+import { useAuth } from '../contexts/AuthContext'
+
+// Ícones SVG uniformes (traço 1.75) para manter consistência visual sem emojis.
+function IconeMenu({ nome }) {
+  const propsComuns = {
+    'aria-hidden': 'true',
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: '1.75',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    className: 'h-4 w-4 shrink-0',
+  }
+
+  switch (nome) {
+    case 'dashboard':
+      return (
+        <svg {...propsComuns}>
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+      )
+    case 'tipos':
+      return (
+        <svg {...propsComuns}>
+          <path d="M4 7h16" />
+          <path d="M4 12h16" />
+          <path d="M4 17h10" />
+        </svg>
+      )
+    case 'imoveis':
+      return (
+        <svg {...propsComuns}>
+          <path d="M3 10.5 12 3l9 7.5" />
+          <path d="M5 9.5V20h14V9.5" />
+          <path d="M9.5 20v-6h5v6" />
+        </svg>
+      )
+    case 'locacoes':
+      return (
+        <svg {...propsComuns}>
+          <path d="M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2" />
+          <rect x="8" y="2" width="8" height="4" rx="1" />
+          <path d="M8 11h8" />
+          <path d="M8 15h5" />
+        </svg>
+      )
+    case 'pagamentos':
+      return (
+        <svg {...propsComuns}>
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="M3 10h18" />
+          <path d="M7 15h4" />
+        </svg>
+      )
+    case 'usuarios':
+      return (
+        <svg {...propsComuns}>
+          <circle cx="9" cy="8" r="3.5" />
+          <path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" />
+          <path d="M16.5 6.5a3 3 0 0 1 0 5.5" />
+          <path d="M18 14.8c2 .6 3 2.1 3 4.7" />
+        </svg>
+      )
+    default:
+      return (
+        <svg {...propsComuns}>
+          <circle cx="12" cy="12" r="8" />
+        </svg>
+      )
+  }
+}
+
+const ITENS_ADMIN = [
+  { to: '/admin', label: 'Dashboard', icone: 'dashboard', end: true },
+  { to: '/admin/tipos-imoveis', label: 'Tipos de Imóveis', icone: 'tipos' },
+  { to: '/admin/imoveis', label: 'Imóveis', icone: 'imoveis' },
+  { to: '/admin/locacoes', label: 'Locações', icone: 'locacoes' },
+  { to: '/admin/pagamentos', label: 'Pagamentos', icone: 'pagamentos' },
+  { to: '/admin/usuarios', label: 'Usuários', icone: 'usuarios' },
+]
+
+const ITENS_USUARIO = [
+  { to: '/minha-area', label: 'Minha Área', icone: 'dashboard', end: true },
+  { to: '/imoveis', label: 'Imóveis', icone: 'imoveis' },
+  { to: '/minhas-locacoes', label: 'Minhas Locações', icone: 'locacoes' },
+  { to: '/meus-pagamentos', label: 'Meus Pagamentos', icone: 'pagamentos' },
+]
+
+// Layout compartilhado das páginas autenticadas.
+// Usa <Outlet /> do React Router para renderizar a página filha da rota ativa.
+export default function Layout() {
+  const { perfil, usuario, ehAdmin, sair } = useAuth()
+  const [menuAberto, setMenuAberto] = useState(false)
+  const [saindo, setSaindo] = useState(false)
+
+  const itensNavegacao = ehAdmin ? ITENS_ADMIN : ITENS_USUARIO
+
+  async function handleSair() {
+    setSaindo(true)
+    try {
+      await sair()
+    } finally {
+      setSaindo(false)
+    }
+  }
+
+  function ConteudoSidebar({ aoNavegar }) {
+    return (
+      <div className="flex h-full flex-col justify-between bg-sidebar px-4 py-6 text-sidebar-text">
+        <div>
+          {/* Marca ImobGest */}
+          <div className="flex items-center gap-3 px-2 pb-6">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-white">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-5 w-5"
+              >
+                <path d="M3 11 12 4l9 7" />
+                <path d="M5 10v10h14V10" />
+                <path d="M10 20v-5h4v5" />
+              </svg>
+            </div>
+            <div>
+              <span className="font-display block text-lg font-semibold leading-tight text-sidebar-text">
+                ImobGest
+              </span>
+              <span className="text-xs text-[#B6C4BE]">
+                {ehAdmin ? 'Painel Administrativo' : 'Área do Inquilino'}
+              </span>
+            </div>
+          </div>
+
+          {/* Lista de navegação dinâmica por perfil */}
+          <nav aria-label="Navegação principal" className="space-y-1">
+            {itensNavegacao.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                onClick={aoNavegar}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-primary text-white'
+                      : 'text-[#D6DFDB] hover:bg-sidebar-hover hover:text-white'
+                  }`
+                }
+              >
+                <IconeMenu nome={item.icone} />
+                <span>{item.label}</span>
+              </NavLink>
+            ))}
+          </nav>
+        </div>
+
+        {/* Bloco do usuário autenticado e botão Sair */}
+        <div className="mt-8 border-t border-[#273E35] pt-4">
+          <div className="rounded-lg bg-[#1B3129] p-3">
+            <div className="flex items-center justify-between gap-2">
+              <p className="truncate text-sm font-semibold text-sidebar-text">
+                {perfil?.nome || 'Usuário'}
+              </p>
+              <span
+                className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                  ehAdmin
+                    ? 'bg-[#B85D3B] text-white'
+                    : 'bg-[#2C4A3F] text-[#DCE8E3]'
+                }`}
+              >
+                {ehAdmin ? 'Admin' : 'Usuário'}
+              </span>
+            </div>
+            <p className="mt-0.5 truncate text-xs text-[#B6C4BE]">
+              {usuario?.email}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleSair}
+            disabled={saindo}
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-[#324D43] px-3 py-2 text-sm font-medium text-[#E6ECE9] transition-colors hover:bg-sidebar-hover disabled:opacity-60"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-4 w-4"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <path d="M16 17l5-5-5-5" />
+              <path d="M21 12H9" />
+            </svg>
+            <span>{saindo ? 'Saindo...' : 'Sair da conta'}</span>
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="min-h-screen bg-canvas lg:flex">
+      {/* Barra superior no celular/tablet */}
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-border bg-sidebar px-4 py-3 text-sidebar-text lg:hidden">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-white">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-4 w-4"
+            >
+              <path d="M3 11 12 4l9 7" />
+              <path d="M5 10v10h14V10" />
+            </svg>
+          </div>
+          <span className="font-display text-base font-semibold">ImobGest</span>
+        </div>
+
+        <button
+          type="button"
+          aria-expanded={menuAberto}
+          aria-controls="menu-lateral-mobile"
+          aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
+          onClick={() => setMenuAberto((anterior) => !anterior)}
+          className="rounded-lg border border-[#324D43] p-2 text-sidebar-text hover:bg-sidebar-hover"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            className="h-5 w-5"
+          >
+            {menuAberto ? (
+              <>
+                <path d="M6 6l12 12" />
+                <path d="M18 6 6 18" />
+              </>
+            ) : (
+              <>
+                <path d="M4 7h16" />
+                <path d="M4 12h16" />
+                <path d="M4 17h16" />
+              </>
+            )}
+          </svg>
+        </button>
+      </header>
+
+      {/* Drawer mobile */}
+      {menuAberto && (
+        <div
+          id="menu-lateral-mobile"
+          className="fixed inset-0 z-40 flex lg:hidden"
+        >
+          <div
+            className="fixed inset-0 bg-black/45"
+            onClick={() => setMenuAberto(false)}
+          />
+          <aside className="relative z-50 w-72 max-w-[85vw] shadow-xl">
+            <ConteudoSidebar aoNavegar={() => setMenuAberto(false)} />
+          </aside>
+        </div>
+      )}
+
+      {/* Sidebar fixa no desktop */}
+      <aside className="hidden w-64 shrink-0 lg:sticky lg:top-0 lg:block lg:h-screen">
+        <ConteudoSidebar aoNavegar={() => {}} />
+      </aside>
+
+      {/* Área principal onde as rotas filhas são renderizadas via <Outlet /> */}
+      <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8">
+        <div className="mx-auto max-w-6xl">
+          <Outlet />
+        </div>
+      </main>
+    </div>
+  )
+}

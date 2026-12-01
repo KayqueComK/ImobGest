@@ -1,0 +1,119 @@
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import AuthLayout from '../components/AuthLayout'
+import { useAuth } from '../contexts/AuthContext'
+
+function traduzirErroLogin(erro) {
+  const mensagem = erro?.message || ''
+  if (mensagem.includes('Invalid login credentials')) {
+    return 'E-mail ou senha incorretos. Confira seus dados e tente novamente.'
+  }
+  if (mensagem.includes('Email not confirmed')) {
+    return 'Seu e-mail ainda não foi confirmado. Desative "Confirm email" em Authentication > Providers > Email no Supabase.'
+  }
+  return mensagem || 'Não foi possível entrar no momento. Tente novamente.'
+}
+
+// Página de autenticação usando formulário controlado (useState + onChange + onSubmit).
+export default function LoginPage() {
+  const { entrar } = useAuth()
+
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [erro, setErro] = useState('')
+  const [enviando, setEnviando] = useState(false)
+
+  async function handleSubmit(evento) {
+    evento.preventDefault()
+    setErro('')
+
+    if (!email.trim() || !password) {
+      setErro('Informe seu e-mail e sua senha para entrar.')
+      return
+    }
+
+    setEnviando(true)
+    try {
+      await entrar({ email, password })
+      // Após entrar, o AuthContext atualiza sessão + perfil e a RotaPublica redireciona automaticamente.
+    } catch (err) {
+      setErro(traduzirErroLogin(err))
+    } finally {
+      setEnviando(false)
+    }
+  }
+
+  return (
+    <AuthLayout
+      titulo="Entrar no ImobGest"
+      subtitulo="Acesse com sua conta para acompanhar imóveis, locações e pagamentos."
+    >
+      <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+        {erro && (
+          <div
+            role="alert"
+            className="rounded-lg border border-[#F4C4C2] bg-[#FDECEB] px-3.5 py-2.5 text-sm text-[#9E2A2B]"
+          >
+            {erro}
+          </div>
+        )}
+
+        <div>
+          <label
+            htmlFor="login-email"
+            className="block text-sm font-medium text-ink"
+          >
+            E-mail
+          </label>
+          <input
+            id="login-email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="voce@exemplo.com"
+            className="mt-1.5 block w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A9490]"
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="login-senha"
+            className="block text-sm font-medium text-ink"
+          >
+            Senha
+          </label>
+          <input
+            id="login-senha"
+            type="password"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Sua senha"
+            className="mt-1.5 block w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-[#8A9490]"
+          />
+        </div>
+
+        <button
+          type="submit"
+          disabled={enviando}
+          className="mt-2 flex w-full items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {enviando ? 'Entrando...' : 'Entrar'}
+        </button>
+      </form>
+
+      <p className="mt-6 text-center text-sm text-ink-muted">
+        Ainda não tem conta?{' '}
+        <Link
+          to="/cadastro"
+          className="font-semibold text-primary hover:underline"
+        >
+          Criar conta gratuita
+        </Link>
+      </p>
+    </AuthLayout>
+  )
+}
