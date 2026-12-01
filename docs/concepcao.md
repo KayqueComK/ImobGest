@@ -124,31 +124,31 @@ Trabalho_FrontEnd_GP2/
 
 ## 4. Checklist de Atendimento à Avaliação
 
-> **Observação:** Os requisitos 1 a 23 estão implementados no código e validados no banco de dados/build de produção; o requisito 24 está configurado (`frontend/vercel.json`, `manualChunks` e variáveis `VITE_`), restando apenas a publicação no painel da Vercel e o cadastro do domínio final no Auth do Supabase.
+> **Observação:** Todos os 24 requisitos obrigatórios da avaliação foram implementados, validados no banco de dados com registros reais e publicados em produção na Vercel (`https://imob-gest.vercel.app`).
 
 | # | Requisito obrigatório | Como será atendido | Status atual |
 | :-: | :--- | :--- | :---: |
-| 1 | Trabalho individual | Escopo enxuto, código simples e comentado em português. | Implementado |
-| 2 | Frontend com React + Vite | Projeto em `frontend/` (JavaScript + Tailwind v4). | Implementado |
-| 3 | Supabase como backend gerenciado | Auth, PostgreSQL e API via `@supabase/supabase-js` em `services/`. | Implementado |
-| 4 | Banco real e persistente (PostgreSQL) | `database/schema.sql` aplicado e verificado no Supabase. | Implementado |
-| 5 | Mínimo de 5 tabelas (`perfis` + 4 do domínio) | `perfis`, `tipos_imoveis`, `imoveis`, `locacoes`, `pagamentos_alugueis`. | Implementado |
-| 6 | Pelo menos 2 entidades de negócio relacionadas | 4 entidades de negócio ligadas por FKs (`tipos_imoveis → imoveis → locacoes → pagamentos_alugueis`). | Implementado |
-| 7 | Autenticação de usuários | Supabase Auth + `AuthContext` + `/login` e `/cadastro`. | Implementado |
-| 8 | Pelo menos dois perfis (`admin` e `usuario`) | `perfis.perfil` com trigger `'usuario'` e `admin` via SQL. | Implementado |
-| 9 | Permissões diferentes e coerentes | Matriz de permissões aplicada com RLS + `is_admin()`. | Implementado |
-| 10 | CRUD compatível com o domínio | CRUD na área admin para Tipos, Imóveis, Locações e Pagamentos. | Implementado |
-| 11 | Organização adequada do projeto React | Separação em `components/`, `pages/`, `contexts/`, `services/`, `routes/` e `utils/`. | Implementado |
-| 12 | Componentes reutilizáveis | `Layout`, `EstadoTela`, `BadgeStatus`, `CabecalhoPagina`, `FiltroStatus`, `ModalConfirmacao` e formulários únicos. | Implementado |
-| 13 | Uso coerente de Props | Dados, callbacks, item em edição e mensagens passados via props. | Implementado |
-| 14 | Uso de State | Formulários controlados, filtros e controle de modais. | Implementado |
-| 15 | Eventos e formulários | `onSubmit`, `onChange`, `onClick` em auth e CRUDs. | Implementado |
-| 16 | Listas e renderização condicional | `.map()` com `key` e exibição condicional por perfil e estado. | Implementado |
-| 17 | React Router e navegação | `Layout` + `<Outlet />`, rotas `/admin/*`, rotas usuário e 404. | Implementado |
-| 18 | Rotas protegidas por autenticação e perfil | `RotaPrivada` e `RotaAdmin` com `<Navigate replace />` + RLS. | Implementado |
-| 19 | Comunicação com dados remotos | Funções dedicadas em `frontend/src/services/`. | Implementado |
-| 20 | Tratamento visual de Loading, Erro e Sucesso | Todas as telas com Loading, Erro ("Tentar novamente"), Vazio e Sucesso. | Implementado |
-| 21 | Utilização de TanStack Query | `useQuery` e `useMutation` com `retry: 1` e `invalidateQueries`. | Implementado |
-| 22 | Interface organizada, agradável e responsiva | Tailwind v4 + `docs/design.md` + auditoria/polimento `/impeccable`. | Implementado |
-| 23 | Versionamento com Git e GitHub | `.gitignore` configurado + commits por etapa enviados ao GitHub. | Implementado |
-| 24 | Aplicação publicada na Vercel | `frontend/vercel.json`, `manualChunks`, `README.md` prontos para deploy na Vercel + URLs no Supabase Auth. | Pronto para deploy |
+| 1 | Trabalho individual | Escopo enxuto, código simples e comentado em português. | Concluído |
+| 2 | Frontend com React + Vite | Projeto em `frontend/` (JavaScript + Tailwind v4). | Concluído |
+| 3 | Supabase como backend gerenciado | Auth, PostgreSQL e API via `@supabase/supabase-js` em `services/`. | Concluído |
+| 4 | Banco real e persistente (PostgreSQL) | `database/schema.sql` aplicado e verificado no Supabase com dados reais. | Concluído |
+| 5 | Mínimo de 5 tabelas (`perfis` + 4 do domínio) | `perfis`, `tipos_imoveis`, `imoveis`, `locacoes`, `pagamentos_alugueis`. | Concluído |
+| 6 | Pelo menos 2 entidades de negócio relacionadas | 4 entidades de negócio ligadas por FKs (`tipos_imoveis → imoveis → locacoes → pagamentos_alugueis`). | Concluído |
+| 7 | Autenticação de usuários | Supabase Auth + `AuthContext` + `/login` e `/cadastro`. | Concluído |
+| 8 | Pelo menos dois perfis (`admin` e `usuario`) | `perfis.perfil` com trigger `'usuario'` e `admin` promovido via SQL. | Concluído |
+| 9 | Permissões diferentes e coerentes | Matriz de permissões aplicada com RLS + `is_admin()`. | Concluído |
+| 10 | CRUD compatível com o domínio | CRUD na área admin para Tipos, Imóveis, Locações e Pagamentos. | Concluído |
+| 11 | Organização adequada do projeto React | Separação em `components/`, `pages/`, `contexts/`, `services/`, `routes/` e `utils/`. | Concluído |
+| 12 | Componentes reutilizáveis | `Layout`, `EstadoTela`, `BadgeStatus`, `CabecalhoPagina`, `FiltroStatus`, `ModalConfirmacao` e formulários únicos. | Concluído |
+| 13 | Uso coerente de Props | Dados, callbacks, item em edição e mensagens passados via props. | Concluído |
+| 14 | Uso de State | Formulários controlados, filtros e controle de modais. | Concluído |
+| 15 | Eventos e formulários | `onSubmit`, `onChange`, `onClick` em auth e CRUDs. | Concluído |
+| 16 | Listas e renderização condicional | `.map()` com `key` e exibição condicional por perfil e estado. | Concluído |
+| 17 | React Router e navegação | `Layout` + `<Outlet />`, rotas `/admin/*`, rotas usuário e 404. | Concluído |
+| 18 | Rotas protegidas por autenticação e perfil | `RotaPrivada` e `RotaAdmin` com `<Navigate replace />` + RLS. | Concluído |
+| 19 | Comunicação com dados remotos | Funções dedicadas em `frontend/src/services/`. | Concluído |
+| 20 | Tratamento visual de Loading, Erro e Sucesso | Todas as telas com Loading, Erro ("Tentar novamente"), Vazio e Sucesso. | Concluído |
+| 21 | Utilização de TanStack Query | `useQuery` e `useMutation` com `retry: 1` e `invalidateQueries`. | Concluído |
+| 22 | Interface organizada, agradável e responsiva | Tailwind v4 + `docs/design.md` + auditoria/polimento `/impeccable`. | Concluído |
+| 23 | Versionamento com Git e GitHub | `.gitignore` configurado + commits por etapa enviados ao GitHub. | Concluído |
+| 24 | Aplicação publicada na Vercel | Publicado em `https://imob-gest.vercel.app` (`Root Directory = frontend`, `frontend/vercel.json` validado com 200 OK). | Concluído |

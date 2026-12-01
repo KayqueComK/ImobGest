@@ -1,6 +1,6 @@
 # Relatório de Progresso — ImobGest
 
-> Resumo detalhado de tudo o que foi planejado, implementado, validado e enviado ao GitHub até o momento (**Etapas 1, 2, 3 e preparação/polimento da Etapa 4 concluídas**).
+> Resumo detalhado de tudo o que foi planejado, implementado, validado e enviado ao GitHub até a entrega final (**Etapas 1, 2, 3 e 4 concluídas**).
 
 ---
 
@@ -12,7 +12,7 @@
 | **Etapa 1** | Documentação (`docs/`, `specs/`), `.gitignore`, `database/schema.sql` e criação/validação do banco no Supabase via MCP | Concluída |
 | **Etapa 2** | Projeto React + Vite (JS) + Tailwind v4, `/impeccable`, `docs/design.md`, `services/`, `AuthContext`, rotas protegidas, `Layout` com `Outlet`, Login, Cadastro e 404 | Concluída |
 | **Etapa 3** | CRUDs administrativos (Tipos, Imóveis, Locações, Pagamentos, Usuários), Dashboard e Área do Usuário com TanStack Query | Concluída |
-| **Etapa 4** | Auditoria/polimento `/impeccable`, `frontend/vercel.json`, `manualChunks` e `README.md` concluídos; publicação final no painel da Vercel pendente | Em finalização |
+| **Etapa 4** | Auditoria/polimento `/impeccable`, `frontend/vercel.json`, `manualChunks`, `README.md` e deploy em produção na Vercel (`https://imob-gest.vercel.app`) | Concluída |
 
 ---
 
@@ -102,9 +102,10 @@ Arquivos criados na raiz e em `docs/` / `specs/`:
 - Todas as páginas da Área Administrativa (`/admin`, `/admin/tipos-imoveis`, `/admin/imoveis`, `/admin/locacoes`, `/admin/pagamentos`, `/admin/usuarios`) e da Área do Usuário Comum (`/minha-area`, `/imoveis`, `/minhas-locacoes`, `/meus-pagamentos`) implementadas com `useQuery`, `useMutation`, `invalidateQueries` e os 4 estados de tela.
 - Adicionado `frontend/public/favicon.svg` em `frontend/index.html`.
 
-### Etapa 4 — Polimento `/impeccable`, `vercel.json` e Documentação Final
+### Etapa 4 — Polimento `/impeccable`, `vercel.json`, Documentação e Deploy na Vercel
 - Tokens semânticos (`success-*`, `warning-*`, `neutral-*`, `danger-*`) e suporte a `prefers-reduced-motion` em `frontend/src/index.css`.
 - Polimento de acessibilidade e responsividade: link *"Pular para o conteúdo principal"*, fechamento do drawer mobile por `Escape` e `role="dialog"`, botões de ação em tabelas com maior área de toque e `whitespace-nowrap` nas colunas numéricas/status.
 - Separação de chunks em `frontend/vite.config.js` (`vendor-react`, `vendor-query`, `vendor-supabase`).
 - Criado `frontend/vercel.json` para rewrite SPA (`/index.html`) e `README.md` na raiz do repositório.
-- **Ação final do estudante:** publicar o projeto na Vercel (`Root Directory = frontend`, variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`) e cadastrar o domínio final em **Authentication → URL Configuration** no Supabase.
+- **Deploy em produção validado:** publicado em `https://imob-gest.vercel.app` (`Root Directory = frontend`, `Framework Preset = Vite`, variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` configuradas), com resposta **200 OK** em `/` e em `/admin/imoveis` (confirmando o rewrite SPA).
+- **Banco validado com dados reais gravados pelo sistema:** 3 registros em `perfis` (incluindo `kayquealberto@hotmail.com` promovido a `admin`), 1 em `tipos_imoveis`, 1 em `imoveis`, 1 em `locacoes` e 1 em `pagamentos_alugueis`.

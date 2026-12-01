@@ -101,12 +101,12 @@ where user_id = (
 
 ## Deploy na Vercel
 
-1. Acesse [vercel.com/new](https://vercel.com/new) e importe o repositório `KayqueComK/ImobGest`.
-2. Nas configurações do projeto:
-   - **Root Directory:** `frontend`
-   - **Framework Preset:** `Vite`
-3. Adicione as duas variáveis de ambiente públicas no painel da Vercel:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_PUBLISHABLE_KEY`
-4. Faça o deploy. O arquivo `frontend/vercel.json` já redireciona todas as rotas internas para `/index.html`, evitando erro `404` ao recarregar páginas como `/admin/imoveis` ou `/minha-area`.
-5. Após publicar, acesse **Authentication → URL Configuration** no painel do Supabase e adicione o domínio gerado pela Vercel em **Site URL** e **Redirect URLs**.
+- **Aplicação publicada em produção:** https://imob-gest.vercel.app
+- **Configuração aplicada:** `Root Directory = frontend`, `Framework Preset = Vite`, variáveis públicas `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` configuradas no painel da Vercel e `frontend/vercel.json` redirecionando todas as rotas SPA para `/index.html` (evitando erro `404` ao recarregar rotas internas).
+
+### Passo a passo de referência
+1. Importe o repositório `KayqueComK/ImobGest` em [vercel.com/new](https://vercel.com/new).
+2. Configure **Root Directory = `frontend`** e **Framework Preset = `Vite`**.
+3. Adicione as duas variáveis públicas no painel da Vercel (`VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`).
+4. Publique o projeto (`frontend/vercel.json` cuida dos rewrites SPA).
+5. Em **Authentication → URL Configuration** no Supabase, cadastre a URL final (`https://imob-gest.vercel.app`) em **Site URL** e `https://imob-gest.vercel.app/**` em **Redirect URLs**.
