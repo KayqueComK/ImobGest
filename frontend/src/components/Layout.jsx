@@ -92,6 +92,16 @@ const ITENS_USUARIO = [
   { to: '/meus-pagamentos', label: 'Meus Pagamentos', icone: 'pagamentos' },
 ]
 
+function obterIniciais(nome) {
+  const partes = String(nome || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+  if (partes.length === 0) return 'US'
+  if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase()
+  return `${partes[0][0]}${partes[partes.length - 1][0]}`.toUpperCase()
+}
+
 // Layout compartilhado das páginas autenticadas.
 // Usa <Outlet /> do React Router para renderizar a página filha da rota ativa.
 export default function Layout() {
@@ -100,6 +110,7 @@ export default function Layout() {
   const [saindo, setSaindo] = useState(false)
 
   const itensNavegacao = ehAdmin ? ITENS_ADMIN : ITENS_USUARIO
+  const iniciaisUsuario = obterIniciais(perfil?.nome || usuario?.email)
 
   useEffect(() => {
     if (!menuAberto) return undefined
@@ -125,11 +136,11 @@ export default function Layout() {
 
   function ConteudoSidebar({ aoNavegar }) {
     return (
-      <div className="flex h-full flex-col justify-between bg-sidebar px-4 py-6 text-sidebar-text">
+      <div className="flex h-full flex-col justify-between border-r border-white/5 bg-sidebar px-4 py-6 text-sidebar-text">
         <div>
           {/* Marca ImobGest */}
-          <div className="flex items-center gap-3 px-2 pb-6">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-white">
+          <div className="mb-5 flex items-center gap-3 border-b border-white/10 px-2 pb-5">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_2px_8px_rgba(0,0,0,0.22)]">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
@@ -164,10 +175,10 @@ export default function Layout() {
                 end={item.end}
                 onClick={aoNavegar}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                  `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150 ${
                     isActive
-                      ? 'bg-primary text-white'
-                      : 'text-[#D6DFDB] hover:bg-sidebar-hover hover:text-white'
+                      ? 'bg-primary text-white shadow-[0_1px_3px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.16)]'
+                      : 'text-[#D6DFDB] hover:bg-sidebar-hover/90 hover:text-white'
                   }`
                 }
               >
@@ -179,32 +190,42 @@ export default function Layout() {
         </div>
 
         {/* Bloco do usuário autenticado e botão Sair */}
-        <div className="mt-8 border-t border-[#273E35] pt-4">
-          <div className="rounded-lg bg-[#1B3129] p-3">
-            <div className="flex items-center justify-between gap-2">
-              <p className="truncate text-sm font-semibold text-sidebar-text">
-                {perfil?.nome || 'Usuário'}
-              </p>
-              <span
-                className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                  ehAdmin
-                    ? 'bg-[#B85D3B] text-white'
-                    : 'bg-[#2C4A3F] text-[#DCE8E3]'
-                }`}
+        <div className="mt-8 border-t border-white/10 pt-4">
+          <div className="rounded-xl border border-white/10 bg-[#1B3129]/90 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+            <div className="flex items-center gap-2.5">
+              <div
+                aria-hidden="true"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/35 text-xs font-semibold text-sidebar-text ring-1 ring-white/15"
               >
-                {ehAdmin ? 'Admin' : 'Usuário'}
-              </span>
+                {iniciaisUsuario}
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="truncate text-sm font-semibold text-sidebar-text">
+                    {perfil?.nome || 'Usuário'}
+                  </p>
+                  <span
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                      ehAdmin
+                        ? 'bg-[#B85D3B] text-white'
+                        : 'bg-[#2C4A3F] text-[#DCE8E3]'
+                    }`}
+                  >
+                    {ehAdmin ? 'Admin' : 'Usuário'}
+                  </span>
+                </div>
+                <p className="mt-0.5 truncate text-xs text-[#B6C4BE]">
+                  {usuario?.email}
+                </p>
+              </div>
             </div>
-            <p className="mt-0.5 truncate text-xs text-[#B6C4BE]">
-              {usuario?.email}
-            </p>
           </div>
 
           <button
             type="button"
             onClick={handleSair}
             disabled={saindo}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-[#324D43] px-3 py-2 text-sm font-medium text-[#E6ECE9] transition-colors hover:bg-sidebar-hover disabled:opacity-60"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-3 py-2 text-sm font-medium text-[#E6ECE9] transition-colors hover:bg-sidebar-hover disabled:opacity-60"
           >
             <svg
               aria-hidden="true"
@@ -237,9 +258,9 @@ export default function Layout() {
       </a>
 
       {/* Barra superior no celular/tablet */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-border bg-sidebar px-4 py-3 text-sidebar-text lg:hidden">
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-white/10 bg-sidebar/95 px-4 py-3 text-sidebar-text backdrop-blur-md lg:hidden">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-white">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
@@ -263,7 +284,7 @@ export default function Layout() {
           aria-controls="menu-lateral-mobile"
           aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
           onClick={() => setMenuAberto((anterior) => !anterior)}
-          className="rounded-lg border border-[#324D43] p-2 text-sidebar-text hover:bg-sidebar-hover"
+          className="rounded-xl border border-white/15 bg-white/[0.04] p-2 text-sidebar-text transition-colors hover:bg-sidebar-hover"
         >
           <svg
             aria-hidden="true"
@@ -300,10 +321,10 @@ export default function Layout() {
           className="fixed inset-0 z-40 flex lg:hidden"
         >
           <div
-            className="fixed inset-0 bg-black/45"
+            className="fixed inset-0 bg-sidebar/55 backdrop-blur-[2px]"
             onClick={() => setMenuAberto(false)}
           />
-          <aside className="relative z-50 w-72 max-w-[85vw] shadow-xl">
+          <aside className="relative z-50 w-72 max-w-[85vw] shadow-2xl">
             <ConteudoSidebar aoNavegar={() => setMenuAberto(false)} />
           </aside>
         </div>

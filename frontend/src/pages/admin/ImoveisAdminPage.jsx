@@ -128,9 +128,21 @@ export default function ImoveisAdminPage() {
             type="button"
             disabled={tiposAtivos.length === 0}
             onClick={abrirNovo}
-            className="inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(20,38,32,0.18),inset_0_1px_0_rgba(255,255,255,0.14)] transition-all hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Novo imóvel
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              className="h-4 w-4"
+            >
+              <path d="M12 5v14" />
+              <path d="M5 12h14" />
+            </svg>
+            <span>Novo imóvel</span>
           </button>
         }
       />
@@ -138,7 +150,7 @@ export default function ImoveisAdminPage() {
       {!consultaTipos.isPending && tiposAtivos.length === 0 && (
         <div
           role="status"
-          className="rounded-lg border border-warning-border bg-warning-bg px-4 py-3 text-sm text-warning-text"
+          className="imob-animate-in rounded-xl border border-warning-border bg-warning-bg px-4 py-3 text-sm text-warning-text"
         >
           Para cadastrar um imóvel, primeiro cadastre ao menos um tipo ativo em{' '}
           <Link to="/admin/tipos-imoveis" className="font-semibold underline">
@@ -151,7 +163,7 @@ export default function ImoveisAdminPage() {
       {mensagemSucesso && (
         <div
           role="status"
-          className="flex items-center justify-between gap-3 rounded-lg border border-success-border bg-success-bg px-4 py-3 text-sm font-medium text-success-text"
+          className="imob-animate-in flex items-center justify-between gap-3 rounded-xl border border-success-border bg-success-bg px-4 py-3 text-sm font-medium text-success-text shadow-xs"
         >
           <span>{mensagemSucesso}</span>
           <button
@@ -199,7 +211,7 @@ export default function ImoveisAdminPage() {
               <button
                 type="button"
                 onClick={abrirNovo}
-                className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+                className="rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-primary-hover"
               >
                 Cadastrar primeiro imóvel
               </button>
@@ -207,7 +219,7 @@ export default function ImoveisAdminPage() {
           }
         />
       ) : (
-        <div className="space-y-4">
+        <div className="imob-animate-in space-y-4">
           <FiltroStatus
             opcoes={opcoesFiltro}
             valorAtual={filtroStatus}
@@ -221,42 +233,45 @@ export default function ImoveisAdminPage() {
               mensagem="Não há imóveis com o status selecionado no momento."
             />
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+            <div className="imob-card overflow-x-auto rounded-2xl border border-border/85 bg-surface">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-border bg-surface-muted/60 text-xs font-semibold text-ink-muted">
-                    <th className="px-4 py-3">Endereço</th>
-                    <th className="px-4 py-3">Tipo</th>
-                    <th className="px-4 py-3">Valor base</th>
-                    <th className="px-4 py-3">Cadastrado por</th>
-                    <th className="px-4 py-3">Status</th>
-                    <th className="px-4 py-3 text-right">Ações</th>
+                  <tr className="border-b border-border/80 bg-surface-muted/55 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                    <th className="px-5 py-3.5">Endereço</th>
+                    <th className="px-5 py-3.5">Tipo</th>
+                    <th className="px-5 py-3.5">Valor base</th>
+                    <th className="px-5 py-3.5">Cadastrado por</th>
+                    <th className="px-5 py-3.5">Status</th>
+                    <th className="px-5 py-3.5 text-right">Ações</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border">
+                <tbody className="divide-y divide-border/75">
                   {imoveisFiltrados.map((imovel) => (
-                    <tr key={imovel.id_imovel} className="hover:bg-canvas/50">
-                      <td className="px-4 py-3.5 font-semibold text-ink">
+                    <tr
+                      key={imovel.id_imovel}
+                      className="transition-colors duration-150 hover:bg-canvas/65"
+                    >
+                      <td className="px-5 py-4 font-semibold text-ink">
                         {imovel.endereco}
                       </td>
-                      <td className="px-4 py-3.5 text-ink-muted">
+                      <td className="px-5 py-4 text-ink-muted">
                         {imovel.tipos_imoveis?.nome || '—'}
                       </td>
-                      <td className="tabular-nums px-4 py-3.5 whitespace-nowrap font-medium text-ink">
+                      <td className="tabular-nums px-5 py-4 whitespace-nowrap font-semibold text-ink">
                         {formatarMoeda(imovel.valor)}
                       </td>
-                      <td className="px-4 py-3.5 text-ink-muted">
+                      <td className="px-5 py-4 text-ink-muted">
                         {imovel.responsavel?.nome || '—'}
                       </td>
-                      <td className="px-4 py-3.5 whitespace-nowrap">
+                      <td className="px-5 py-4 whitespace-nowrap">
                         <BadgeStatus status={imovel.status} />
                       </td>
-                      <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                      <td className="px-5 py-4 text-right whitespace-nowrap">
                         <div className="inline-flex items-center gap-2">
                           <button
                             type="button"
                             onClick={() => abrirEdicao(imovel)}
-                            className="rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
+                            className="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
                           >
                             Editar
                           </button>
@@ -266,7 +281,7 @@ export default function ImoveisAdminPage() {
                               setErroExclusao('')
                               setItemParaExcluir(imovel)
                             }}
-                            className="rounded-md border border-danger-border px-3 py-1.5 text-xs font-semibold text-danger-text transition-colors hover:bg-danger-bg"
+                            className="rounded-lg border border-danger-border bg-surface px-3 py-1.5 text-xs font-semibold text-danger-text transition-colors hover:bg-danger-bg"
                           >
                             Excluir
                           </button>

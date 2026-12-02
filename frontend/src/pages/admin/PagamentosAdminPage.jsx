@@ -141,9 +141,21 @@ export default function PagamentosAdminPage() {
             type="button"
             disabled={locacoes.length === 0}
             onClick={abrirNovo}
-            className="inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(20,38,32,0.18),inset_0_1px_0_rgba(255,255,255,0.14)] transition-all hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Lançar pagamento
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              className="h-4 w-4"
+            >
+              <path d="M12 5v14" />
+              <path d="M5 12h14" />
+            </svg>
+            <span>Lançar pagamento</span>
           </button>
         }
       />
@@ -151,7 +163,7 @@ export default function PagamentosAdminPage() {
       {!consultaLocacoes.isPending && locacoes.length === 0 && (
         <div
           role="status"
-          className="rounded-lg border border-warning-border bg-warning-bg px-4 py-3 text-sm text-warning-text"
+          className="imob-animate-in rounded-xl border border-warning-border bg-warning-bg px-4 py-3 text-sm text-warning-text"
         >
           Para lançar pagamentos, primeiro registre ao menos uma locação em{' '}
           <Link to="/admin/locacoes" className="font-semibold underline">
@@ -164,7 +176,7 @@ export default function PagamentosAdminPage() {
       {mensagemSucesso && (
         <div
           role="status"
-          className="flex items-center justify-between gap-3 rounded-lg border border-success-border bg-success-bg px-4 py-3 text-sm font-medium text-success-text"
+          className="imob-animate-in flex items-center justify-between gap-3 rounded-xl border border-success-border bg-success-bg px-4 py-3 text-sm font-medium text-success-text shadow-xs"
         >
           <span>{mensagemSucesso}</span>
           <button
@@ -180,7 +192,7 @@ export default function PagamentosAdminPage() {
       {erroAcaoRapida && (
         <div
           role="alert"
-          className="rounded-lg border border-danger-border bg-danger-bg px-4 py-3 text-sm text-danger-text"
+          className="imob-animate-in rounded-xl border border-danger-border bg-danger-bg px-4 py-3 text-sm text-danger-text"
         >
           {erroAcaoRapida}
         </div>
@@ -221,7 +233,7 @@ export default function PagamentosAdminPage() {
               <button
                 type="button"
                 onClick={abrirNovo}
-                className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+                className="rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-primary-hover"
               >
                 Lançar primeiro pagamento
               </button>
@@ -229,7 +241,7 @@ export default function PagamentosAdminPage() {
           }
         />
       ) : (
-        <div className="space-y-4">
+        <div className="imob-animate-in space-y-4">
           <FiltroStatus
             opcoes={opcoesFiltro}
             valorAtual={filtroStatus}
@@ -243,43 +255,46 @@ export default function PagamentosAdminPage() {
               mensagem="Não existem lançamentos com o status selecionado."
             />
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+            <div className="imob-card overflow-x-auto rounded-2xl border border-border/85 bg-surface">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-border bg-surface-muted/60 text-xs font-semibold text-ink-muted">
-                    <th className="px-4 py-3">Imóvel / Inquilino</th>
-                    <th className="px-4 py-3">Valor</th>
-                    <th className="px-4 py-3">Vencimento</th>
-                    <th className="px-4 py-3">Data do pagamento</th>
-                    <th className="px-4 py-3">Status</th>
-                    <th className="px-4 py-3 text-right">Ações</th>
+                  <tr className="border-b border-border/80 bg-surface-muted/55 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                    <th className="px-5 py-3.5">Imóvel / Inquilino</th>
+                    <th className="px-5 py-3.5">Valor</th>
+                    <th className="px-5 py-3.5">Vencimento</th>
+                    <th className="px-5 py-3.5">Data do pagamento</th>
+                    <th className="px-5 py-3.5">Status</th>
+                    <th className="px-5 py-3.5 text-right">Ações</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border">
+                <tbody className="divide-y divide-border/75">
                   {pagamentosFiltrados.map((pag) => (
-                    <tr key={pag.id_pagamento_aluguel} className="hover:bg-canvas/50">
-                      <td className="px-4 py-3.5">
+                    <tr
+                      key={pag.id_pagamento_aluguel}
+                      className="transition-colors duration-150 hover:bg-canvas/65"
+                    >
+                      <td className="px-5 py-4">
                         <p className="font-semibold text-ink">
                           {pag.locacoes?.imoveis?.endereco || 'Imóvel'}
                         </p>
-                        <p className="text-xs text-ink-muted">
+                        <p className="mt-0.5 text-xs text-ink-muted">
                           Inquilino: {pag.locacoes?.inquilino?.nome || '—'} · Locação #
                           {pag.id_locacao}
                         </p>
                       </td>
-                      <td className="tabular-nums px-4 py-3.5 whitespace-nowrap font-semibold text-ink">
+                      <td className="tabular-nums px-5 py-4 whitespace-nowrap font-semibold text-ink">
                         {formatarMoeda(pag.valor)}
                       </td>
-                      <td className="tabular-nums px-4 py-3.5 whitespace-nowrap text-ink-muted">
+                      <td className="tabular-nums px-5 py-4 whitespace-nowrap text-ink-muted">
                         {formatarData(pag.data_vencimento)}
                       </td>
-                      <td className="tabular-nums px-4 py-3.5 whitespace-nowrap text-ink-muted">
+                      <td className="tabular-nums px-5 py-4 whitespace-nowrap text-ink-muted">
                         {formatarData(pag.data_pagamento)}
                       </td>
-                      <td className="px-4 py-3.5 whitespace-nowrap">
+                      <td className="px-5 py-4 whitespace-nowrap">
                         <BadgeStatus status={pag.status} />
                       </td>
-                      <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                      <td className="px-5 py-4 text-right whitespace-nowrap">
                         <div className="inline-flex flex-wrap items-center justify-end gap-2">
                           {pag.status !== 'pago' && (
                             <button
@@ -288,7 +303,7 @@ export default function PagamentosAdminPage() {
                               onClick={() =>
                                 mutacaoMarcarPago.mutate(pag.id_pagamento_aluguel)
                               }
-                              className="rounded-md border border-success-border bg-success-bg px-3 py-1.5 text-xs font-semibold text-success-text transition-colors hover:bg-success-bg-hover disabled:opacity-60"
+                              className="rounded-lg border border-success-border bg-success-bg px-3 py-1.5 text-xs font-semibold text-success-text transition-colors hover:bg-success-bg-hover disabled:opacity-60"
                             >
                               Marcar pago
                             </button>
@@ -296,7 +311,7 @@ export default function PagamentosAdminPage() {
                           <button
                             type="button"
                             onClick={() => abrirEdicao(pag)}
-                            className="rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
+                            className="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
                           >
                             Editar
                           </button>
@@ -306,7 +321,7 @@ export default function PagamentosAdminPage() {
                               setErroExclusao('')
                               setItemParaExcluir(pag)
                             }}
-                            className="rounded-md border border-danger-border px-3 py-1.5 text-xs font-semibold text-danger-text transition-colors hover:bg-danger-bg"
+                            className="rounded-lg border border-danger-border bg-surface px-3 py-1.5 text-xs font-semibold text-danger-text transition-colors hover:bg-danger-bg"
                           >
                             Excluir
                           </button>

@@ -79,7 +79,7 @@ export default function UsuariosAdminPage() {
       {mensagemSucesso && (
         <div
           role="status"
-          className="flex items-center justify-between gap-3 rounded-lg border border-success-border bg-success-bg px-4 py-3 text-sm font-medium text-success-text"
+          className="imob-animate-in flex items-center justify-between gap-3 rounded-xl border border-success-border bg-success-bg px-4 py-3 text-sm font-medium text-success-text shadow-xs"
         >
           <span>{mensagemSucesso}</span>
           <button
@@ -121,8 +121,8 @@ export default function UsuariosAdminPage() {
           mensagem="Ainda não existem usuários cadastrados na base."
         />
       ) : (
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface px-5 py-3.5 text-sm">
+        <div className="imob-animate-in space-y-4">
+          <div className="imob-card flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/85 bg-surface px-5 py-4 text-sm">
             <p className="tabular-nums text-ink">
               <span className="font-semibold">{perfis.length}</span> conta(s) registrada(s):{' '}
               <span className="font-semibold">{totalAdmins}</span> administrador(es) e{' '}
@@ -133,37 +133,40 @@ export default function UsuariosAdminPage() {
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+          <div className="imob-card overflow-x-auto rounded-2xl border border-border/85 bg-surface">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-border bg-surface-muted/60 text-xs font-semibold text-ink-muted">
-                  <th className="px-4 py-3">ID</th>
-                  <th className="px-4 py-3">Nome</th>
-                  <th className="px-4 py-3">Perfil</th>
-                  <th className="px-4 py-3">Data de cadastro</th>
-                  <th className="px-4 py-3 text-right">Ações</th>
+                <tr className="border-b border-border/80 bg-surface-muted/55 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                  <th className="px-5 py-3.5">ID</th>
+                  <th className="px-5 py-3.5">Nome</th>
+                  <th className="px-5 py-3.5">Perfil</th>
+                  <th className="px-5 py-3.5">Data de cadastro</th>
+                  <th className="px-5 py-3.5 text-right">Ações</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border">
+              <tbody className="divide-y divide-border/75">
                 {perfis.map((pessoa) => {
                   const ehPropriaConta = pessoa.user_id === usuario?.id
                   return (
-                    <tr key={pessoa.id_perfil} className="hover:bg-canvas/50">
-                      <td className="tabular-nums px-4 py-3.5 whitespace-nowrap text-ink-muted">
+                    <tr
+                      key={pessoa.id_perfil}
+                      className="transition-colors duration-150 hover:bg-canvas/65"
+                    >
+                      <td className="tabular-nums px-5 py-4 whitespace-nowrap text-ink-muted">
                         #{pessoa.id_perfil}
                       </td>
-                      <td className="px-4 py-3.5 font-semibold text-ink">
+                      <td className="px-5 py-4 font-semibold text-ink">
                         {pessoa.nome}
                       </td>
-                      <td className="px-4 py-3.5 whitespace-nowrap">
+                      <td className="px-5 py-4 whitespace-nowrap">
                         <BadgeStatus status={pessoa.perfil} />
                       </td>
-                      <td className="tabular-nums px-4 py-3.5 whitespace-nowrap text-ink-muted">
+                      <td className="tabular-nums px-5 py-4 whitespace-nowrap text-ink-muted">
                         {formatarData(pessoa.created_at)}
                       </td>
-                      <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                      <td className="px-5 py-4 text-right whitespace-nowrap">
                         {ehPropriaConta ? (
-                          <span className="text-xs font-medium text-ink-muted">
+                          <span className="inline-flex items-center rounded-full border border-border/80 bg-canvas px-2.5 py-0.5 text-xs font-medium text-ink-muted">
                             Sua conta
                           </span>
                         ) : (
@@ -171,7 +174,7 @@ export default function UsuariosAdminPage() {
                             <button
                               type="button"
                               onClick={() => abrirEdicao(pessoa)}
-                              className="rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
+                              className="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
                             >
                               Editar
                             </button>
@@ -181,7 +184,7 @@ export default function UsuariosAdminPage() {
                                 setErroExclusao('')
                                 setItemParaExcluir(pessoa)
                               }}
-                              className="rounded-md border border-danger-border px-3 py-1.5 text-xs font-semibold text-danger-text transition-colors hover:bg-danger-bg"
+                              className="rounded-lg border border-danger-border bg-surface px-3 py-1.5 text-xs font-semibold text-danger-text transition-colors hover:bg-danger-bg"
                             >
                               Excluir
                             </button>

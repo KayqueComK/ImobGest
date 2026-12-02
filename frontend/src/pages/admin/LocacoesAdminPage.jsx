@@ -138,9 +138,21 @@ export default function LocacoesAdminPage() {
             type="button"
             disabled={faltaPreRequisito}
             onClick={abrirNova}
-            className="inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(20,38,32,0.18),inset_0_1px_0_rgba(255,255,255,0.14)] transition-all hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Nova locação
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              className="h-4 w-4"
+            >
+              <path d="M12 5v14" />
+              <path d="M5 12h14" />
+            </svg>
+            <span>Nova locação</span>
           </button>
         }
       />
@@ -150,7 +162,7 @@ export default function LocacoesAdminPage() {
         faltaPreRequisito && (
           <div
             role="status"
-            className="rounded-lg border border-warning-border bg-warning-bg px-4 py-3 text-sm text-warning-text"
+            className="imob-animate-in rounded-xl border border-warning-border bg-warning-bg px-4 py-3 text-sm text-warning-text"
           >
             Para criar uma locação é necessário ter pelo menos um imóvel em{' '}
             <Link to="/admin/imoveis" className="font-semibold underline">
@@ -167,7 +179,7 @@ export default function LocacoesAdminPage() {
       {mensagemSucesso && (
         <div
           role="status"
-          className="flex items-center justify-between gap-3 rounded-lg border border-success-border bg-success-bg px-4 py-3 text-sm font-medium text-success-text"
+          className="imob-animate-in flex items-center justify-between gap-3 rounded-xl border border-success-border bg-success-bg px-4 py-3 text-sm font-medium text-success-text shadow-xs"
         >
           <span>{mensagemSucesso}</span>
           <button
@@ -216,7 +228,7 @@ export default function LocacoesAdminPage() {
               <button
                 type="button"
                 onClick={abrirNova}
-                className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+                className="rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-primary-hover"
               >
                 Registrar primeira locação
               </button>
@@ -224,7 +236,7 @@ export default function LocacoesAdminPage() {
           }
         />
       ) : (
-        <div className="space-y-4">
+        <div className="imob-animate-in space-y-4">
           <FiltroStatus
             opcoes={opcoesFiltro}
             valorAtual={filtroStatus}
@@ -238,48 +250,51 @@ export default function LocacoesAdminPage() {
               mensagem="Não existem contratos com o status selecionado."
             />
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+            <div className="imob-card overflow-x-auto rounded-2xl border border-border/85 bg-surface">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-border bg-surface-muted/60 text-xs font-semibold text-ink-muted">
-                    <th className="px-4 py-3">Imóvel</th>
-                    <th className="px-4 py-3">Inquilino</th>
-                    <th className="px-4 py-3">Vigência</th>
-                    <th className="px-4 py-3">Valor mensal</th>
-                    <th className="px-4 py-3">Status</th>
-                    <th className="px-4 py-3 text-right">Ações</th>
+                  <tr className="border-b border-border/80 bg-surface-muted/55 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                    <th className="px-5 py-3.5">Imóvel</th>
+                    <th className="px-5 py-3.5">Inquilino</th>
+                    <th className="px-5 py-3.5">Vigência</th>
+                    <th className="px-5 py-3.5">Valor mensal</th>
+                    <th className="px-5 py-3.5">Status</th>
+                    <th className="px-5 py-3.5 text-right">Ações</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border">
+                <tbody className="divide-y divide-border/75">
                   {locacoesFiltradas.map((locacao) => (
-                    <tr key={locacao.id_locacao} className="hover:bg-canvas/50">
-                      <td className="px-4 py-3.5">
+                    <tr
+                      key={locacao.id_locacao}
+                      className="transition-colors duration-150 hover:bg-canvas/65"
+                    >
+                      <td className="px-5 py-4">
                         <p className="font-semibold text-ink">
                           {locacao.imoveis?.endereco || 'Imóvel'}
                         </p>
-                        <p className="text-xs text-ink-muted">
+                        <p className="mt-0.5 text-xs text-ink-muted">
                           {locacao.imoveis?.tipos_imoveis?.nome || '—'}
                         </p>
                       </td>
-                      <td className="px-4 py-3.5 font-medium text-ink">
+                      <td className="px-5 py-4 font-medium text-ink">
                         {locacao.inquilino?.nome || '—'}
                       </td>
-                      <td className="tabular-nums px-4 py-3.5 whitespace-nowrap text-ink-muted">
+                      <td className="tabular-nums px-5 py-4 whitespace-nowrap text-ink-muted">
                         {formatarData(locacao.data_inicio)} até{' '}
                         {locacao.data_fim ? formatarData(locacao.data_fim) : 'Indeterminado'}
                       </td>
-                      <td className="tabular-nums px-4 py-3.5 whitespace-nowrap font-medium text-ink">
+                      <td className="tabular-nums px-5 py-4 whitespace-nowrap font-semibold text-ink">
                         {formatarMoeda(locacao.valor_mensal)}
                       </td>
-                      <td className="px-4 py-3.5 whitespace-nowrap">
+                      <td className="px-5 py-4 whitespace-nowrap">
                         <BadgeStatus status={locacao.status} />
                       </td>
-                      <td className="px-4 py-3.5 text-right whitespace-nowrap">
+                      <td className="px-5 py-4 text-right whitespace-nowrap">
                         <div className="inline-flex items-center gap-2">
                           <button
                             type="button"
                             onClick={() => abrirEdicao(locacao)}
-                            className="rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
+                            className="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
                           >
                             Editar
                           </button>
@@ -289,7 +304,7 @@ export default function LocacoesAdminPage() {
                               setErroExclusao('')
                               setItemParaExcluir(locacao)
                             }}
-                            className="rounded-md border border-danger-border px-3 py-1.5 text-xs font-semibold text-danger-text transition-colors hover:bg-danger-bg"
+                            className="rounded-lg border border-danger-border bg-surface px-3 py-1.5 text-xs font-semibold text-danger-text transition-colors hover:bg-danger-bg"
                           >
                             Excluir
                           </button>

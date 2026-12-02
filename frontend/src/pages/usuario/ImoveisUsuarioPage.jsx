@@ -69,7 +69,7 @@ export default function ImoveisUsuarioPage() {
           mensagem="No momento não existem imóveis disponíveis nem vinculados às suas locações."
         />
       ) : (
-        <div className="space-y-4">
+        <div className="imob-animate-in space-y-4">
           <FiltroStatus
             opcoes={opcoesFiltro}
             valorAtual={filtroStatus}
@@ -83,37 +83,40 @@ export default function ImoveisUsuarioPage() {
               mensagem="Selecione outro filtro acima para ver os imóveis disponíveis."
             />
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+            <div className="imob-card overflow-x-auto rounded-2xl border border-border/85 bg-surface">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-border bg-surface-muted/60 text-xs font-semibold text-ink-muted">
-                    <th className="px-4 py-3">Endereço</th>
-                    <th className="px-4 py-3">Categoria</th>
-                    <th className="px-4 py-3">Valor base</th>
-                    <th className="px-4 py-3">Vínculo</th>
-                    <th className="px-4 py-3">Status</th>
+                  <tr className="border-b border-border/80 bg-surface-muted/55 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                    <th className="px-5 py-3.5">Endereço</th>
+                    <th className="px-5 py-3.5">Categoria</th>
+                    <th className="px-5 py-3.5">Valor base</th>
+                    <th className="px-5 py-3.5">Vínculo</th>
+                    <th className="px-5 py-3.5">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border">
+                <tbody className="divide-y divide-border/75">
                   {imoveisFiltrados.map((imovel) => {
                     const pertenceAoUsuario = idsImoveisDoUsuario.has(imovel.id_imovel)
                     return (
-                      <tr key={imovel.id_imovel} className="hover:bg-canvas/50">
-                        <td className="px-4 py-3.5 font-semibold text-ink">
+                      <tr
+                        key={imovel.id_imovel}
+                        className="transition-colors duration-150 hover:bg-canvas/65"
+                      >
+                        <td className="px-5 py-4 font-semibold text-ink">
                           {imovel.endereco}
                         </td>
-                        <td className="px-4 py-3.5 text-ink-muted">
+                        <td className="px-5 py-4 text-ink-muted">
                           {imovel.tipos_imoveis?.nome || '—'}
                         </td>
-                        <td className="tabular-nums px-4 py-3.5 whitespace-nowrap font-medium text-ink">
+                        <td className="tabular-nums px-5 py-4 whitespace-nowrap font-semibold text-ink">
                           {formatarMoeda(imovel.valor)}
                         </td>
-                        <td className="px-4 py-3.5 whitespace-nowrap text-xs text-ink-muted">
+                        <td className="px-5 py-4 whitespace-nowrap text-xs text-ink-muted">
                           {pertenceAoUsuario
                             ? 'Vinculado à sua locação'
                             : 'Disponível no catálogo'}
                         </td>
-                        <td className="px-4 py-3.5 whitespace-nowrap">
+                        <td className="px-5 py-4 whitespace-nowrap">
                           <BadgeStatus status={imovel.status} />
                         </td>
                       </tr>

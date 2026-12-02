@@ -41,42 +41,45 @@ export default function MinhasLocacoesPage() {
           mensagem="Você ainda não possui contratos de locação registrados em seu nome."
         />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-border bg-surface">
+        <div className="imob-card imob-animate-in overflow-x-auto rounded-2xl border border-border/85 bg-surface">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-border bg-surface-muted/60 text-xs font-semibold text-ink-muted">
-                <th className="px-4 py-3">Contrato</th>
-                <th className="px-4 py-3">Imóvel</th>
-                <th className="px-4 py-3">Início</th>
-                <th className="px-4 py-3">Término</th>
-                <th className="px-4 py-3">Valor mensal</th>
-                <th className="px-4 py-3">Status</th>
+              <tr className="border-b border-border/80 bg-surface-muted/55 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+                <th className="px-5 py-3.5">Contrato</th>
+                <th className="px-5 py-3.5">Imóvel</th>
+                <th className="px-5 py-3.5">Início</th>
+                <th className="px-5 py-3.5">Término</th>
+                <th className="px-5 py-3.5">Valor mensal</th>
+                <th className="px-5 py-3.5">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border">
+            <tbody className="divide-y divide-border/75">
               {locacoes.map((locacao) => (
-                <tr key={locacao.id_locacao} className="hover:bg-canvas/50">
-                  <td className="tabular-nums px-4 py-3.5 whitespace-nowrap text-ink-muted">
+                <tr
+                  key={locacao.id_locacao}
+                  className="transition-colors duration-150 hover:bg-canvas/65"
+                >
+                  <td className="tabular-nums px-5 py-4 whitespace-nowrap text-ink-muted">
                     #{locacao.id_locacao}
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="px-5 py-4">
                     <p className="font-semibold text-ink">
                       {locacao.imoveis?.endereco || 'Imóvel'}
                     </p>
-                    <p className="text-xs text-ink-muted">
+                    <p className="mt-0.5 text-xs text-ink-muted">
                       {locacao.imoveis?.tipos_imoveis?.nome || '—'}
                     </p>
                   </td>
-                  <td className="tabular-nums px-4 py-3.5 whitespace-nowrap text-ink-muted">
+                  <td className="tabular-nums px-5 py-4 whitespace-nowrap text-ink-muted">
                     {formatarData(locacao.data_inicio)}
                   </td>
-                  <td className="tabular-nums px-4 py-3.5 whitespace-nowrap text-ink-muted">
+                  <td className="tabular-nums px-5 py-4 whitespace-nowrap text-ink-muted">
                     {locacao.data_fim ? formatarData(locacao.data_fim) : 'Indeterminado'}
                   </td>
-                  <td className="tabular-nums px-4 py-3.5 whitespace-nowrap font-semibold text-ink">
+                  <td className="tabular-nums px-5 py-4 whitespace-nowrap font-semibold text-ink">
                     {formatarMoeda(locacao.valor_mensal)}
                   </td>
-                  <td className="px-4 py-3.5 whitespace-nowrap">
+                  <td className="px-5 py-4 whitespace-nowrap">
                     <BadgeStatus status={locacao.status} />
                   </td>
                 </tr>
