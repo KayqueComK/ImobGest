@@ -22,3 +22,30 @@ export async function listarInquilinos() {
   if (error) throw error
   return data
 }
+
+// Permite ao administrador atualizar nome e papel ('admin' ou 'usuario') de OUTRO usuário.
+// A política RLS bloqueia alterações na própria conta.
+export async function atualizarPerfilUsuario(idPerfil, { nome, perfil }) {
+  const { data, error } = await supabase
+    .from('perfis')
+    .update({
+      nome: nome.trim(),
+      perfil,
+    })
+    .eq('id_perfil', idPerfil)
+    .select('id_perfil, user_id, nome, perfil, created_at')
+    .single()
+
+  if (error) throw error
+  return data
+}
+
+// Exclui outro usuário no auth.users via função RPC segura (SECURITY DEFINER) no PostgreSQL.
+// Caso existam imóveis ou locações vinculados, o banco bloqueia com erro de integridade (23503).
+export async function excluirUsuario(userId) {
+  const { error } = await supabase.rpc('excluir_usuario_admin', {
+    p_user_id: userId,
+  })
+
+  if (error) throw error
+}
