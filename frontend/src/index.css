@@ -4,44 +4,65 @@
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
-  --color-canvas: #F6F4EF;
-  --color-surface: #FFFFFF;
-  --color-surface-muted: #EFECE5;
-  --color-border: #E4DFD5;
-  --color-sidebar: #142620;
-  --color-sidebar-hover: #233F35;
-  --color-sidebar-text: #F5F2EB;
-  --color-primary: #1F5E4B;
-  --color-primary-hover: #17493A;
-  --color-accent: #B85D3B;
-  --color-ink: #1B2420;
-  --color-ink-muted: #53615B;
+  --color-canvas: #000000;
+  --color-surface: #0B0A0D;
+  --color-surface-muted: #19171D;
+  --color-border: #2B2831;
+  --color-sidebar: #000000;
+  --color-sidebar-hover: #19171D;
+  --color-sidebar-text: #FEFFFC;
+  --color-primary: #8116E0;
+  --color-primary-hover: #9434EA;
+  --color-on-primary: #FEFFFC;
+  --color-on-accent: #000000;
+  --color-accent: #D0FF00;
+  --color-ink: #FEFFFC;
+  --color-ink-muted: #B4B3B6;
+  --color-placeholder: #8E8C92;
 
-  /* Tokens semânticos para badges, alertas e ações destrutivas/positivas */
-  --color-success-bg: #E7F4EE;
-  --color-success-bg-hover: #D5ECDF;
-  --color-success-text: #165943;
-  --color-success-border: #BFE3D3;
+  /* Mensagens usam sempre #FEFFFC; a cor do status fica no ponto, ícone e borda. */
+  --color-success: #D0FF00;
+  --color-success-bg: #161B03;
+  --color-success-text: #FEFFFC;
+  --color-success-border: #4C5C0A;
 
-  --color-warning-bg: #FEF5E6;
-  --color-warning-text: #92530E;
-  --color-warning-border: #F5D9A6;
+  --color-warning: #B36BF5;
+  --color-warning-bg: #1B0A2B;
+  --color-warning-text: #FEFFFC;
+  --color-warning-border: #552090;
 
-  --color-neutral-bg: #EFECE6;
-  --color-neutral-text: #4F5753;
-  --color-neutral-border: #DDD7CC;
+  --color-neutral: #8E8C92;
+  --color-neutral-bg: #19171D;
+  --color-neutral-text: #FEFFFC;
+  --color-neutral-border: #3A3741;
 
-  --color-danger-bg: #FDECEB;
-  --color-danger-text: #9E2A2B;
-  --color-danger-hover: #7D2122;
-  --color-danger-border: #F4C4C2;
+  --color-danger: #FF5566;
+  --color-danger-bg: #26080D;
+  --color-danger-text: #FEFFFC;
+  --color-danger-border: #73202C;
 }
 
 @layer base {
+  :root {
+    --painel-borda: rgb(190 150 230 / 0.28);
+    --vidro-corpo: linear-gradient(180deg, rgb(254 255 252 / 0.16), rgb(254 255 252 / 0.06));
+    --vidro-reflexo: rgb(254 255 252 / 0.2);
+    --vidro-aro: linear-gradient(160deg, rgb(254 255 252 / 0.6), rgb(254 255 252 / 0.12) 45%, rgb(254 255 252 / 0.32));
+    --vidro-sombra: 0 8px 20px -12px rgb(0 0 0 / 0.6);
+    --vidro-hover: brightness(1.2);
+    --painel-corpo: linear-gradient(150deg, rgb(34 28 42 / 0.62), rgb(12 10 18 / 0.66));
+    --painel-sombra: 0 24px 48px -30px rgb(0 0 0 / 0.8);
+    --lateral-corpo: rgb(8 6 12 / 0.5);
+    --toast-base: rgb(18 14 24 / 0.66);
+    --toast-sombra: 0 18px 40px -18px rgb(0 0 0 / 0.75);
+  }
+
   html {
+    color-scheme: dark;
     font-family: var(--font-sans);
     background-color: var(--color-canvas);
     color: var(--color-ink);
+    scrollbar-color: var(--color-neutral-border) transparent;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -50,12 +71,21 @@
     min-height: 100vh;
     background-color: var(--color-canvas);
     color: var(--color-ink);
-    caret-color: var(--color-primary);
+    caret-color: var(--color-accent);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  option {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
   }
 
   ::selection {
-    background-color: var(--color-primary);
-    color: #ffffff;
+    background-color: #D0FF00;
+    color: #000000;
   }
 
   a:focus-visible,
@@ -63,15 +93,8 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-pulse,
-  .imob-animate-in {
-    animation: none;
   }
 }
 
@@ -80,50 +103,305 @@
     opacity: 0;
     transform: translateY(4px);
   }
+}
+
+@keyframes toastEntrar {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+}
+
+@keyframes toastSair {
   to {
-    opacity: 1;
-    transform: translateY(0);
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
   }
 }
 
 @layer components {
-  .imob-card {
-    box-shadow:
-      0 1px 2px rgba(27, 36, 32, 0.04),
-      0 4px 14px -2px rgba(27, 36, 32, 0.04);
-  }
-
-  .imob-card-elevated {
-    box-shadow:
-      0 1px 2px rgba(27, 36, 32, 0.04),
-      0 16px 36px -10px rgba(20, 38, 32, 0.14);
-  }
-
   .imob-animate-in {
-    animation: imobFadeSlideUp 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-
-  .imob-auth-grid {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-    background-size: 22px 22px;
+    animation: imobFadeSlideUp 180ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 
   .imob-input {
     transition:
       border-color 150ms ease,
-      box-shadow 150ms ease,
-      background-color 150ms ease;
+      box-shadow 150ms ease;
   }
 
   .imob-input:hover:not(:disabled):not(:focus) {
-    border-color: #cfc8bb;
+    border-color: var(--color-placeholder);
   }
 
   .imob-input:focus {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(31, 94, 75, 0.14);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 18%, transparent);
     outline: none;
   }
+
+  /* ---------- Liquid Glass ----------
+     Corpo fosco + aro de luz (::after) + reflexo curvo no topo (::before). */
+  .vidro,
+  .vidro-painel {
+    position: relative;
+    border: 1px solid transparent;
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(22px) saturate(150%);
+  }
+
+  .vidro {
+    isolation: isolate;
+    background: var(--vidro-corpo);
+    box-shadow: var(--vidro-sombra);
+  }
+
+  .vidro::before,
+  .vidro::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  .vidro::before {
+    inset: 1px 2px auto;
+    height: 55%;
+    max-height: 1.75rem;
+    border-bottom-left-radius: 50% 70%;
+    border-bottom-right-radius: 50% 70%;
+    background: linear-gradient(180deg, var(--vidro-reflexo), transparent);
+  }
+
+  .vidro::after,
+  .vidro-painel::after {
+    inset: -1px;
+    padding: 1px;
+    background: var(--vidro-aro);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+
+  /* Cartões e tabelas: placa de vidro mais calma, sem reflexo, para ler bem. */
+  .vidro-painel {
+    background: var(--painel-corpo);
+    box-shadow: var(--painel-sombra);
+  }
+
+  .vidro-painel::after {
+    content: "";
+    inset: 0;
+    position: absolute;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  /* O aro em degradê rolaria junto com a tabela; aqui a borda é simples. */
+  .vidro-painel.overflow-x-auto {
+    border-color: var(--painel-borda);
+  }
+
+  .vidro-painel.overflow-x-auto::after {
+    content: none;
+  }
+
+  /* Sobre o fundo escurecido, o vidro precisa ser mais denso para ler bem. */
+  [role="dialog"] {
+    --painel-corpo: linear-gradient(150deg, rgb(36 28 48 / 0.94), rgb(16 12 24 / 0.94));
+    --lateral-corpo: rgb(10 8 14 / 0.95);
+  }
+
+  /* Sobre o fundo animado do login, o vidro fica mais denso para o texto ler bem. */
+  .sobre-fundo {
+    --painel-corpo: linear-gradient(150deg, rgb(24 18 34 / 0.82), rgb(8 6 12 / 0.86));
+    --lateral-corpo: rgb(6 4 10 / 0.74);
+  }
+
+  .vidro-lateral {
+    background: var(--lateral-corpo);
+    -webkit-backdrop-filter: blur(28px) saturate(150%);
+    backdrop-filter: blur(28px) saturate(150%);
+  }
+
+  .vidro-botao {
+    color: var(--color-ink);
+    transition:
+      transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 200ms ease;
+  }
+
+  .vidro-botao:hover:not(:disabled) {
+    filter: var(--vidro-hover);
+    transform: translateY(-1px);
+  }
+
+  .vidro-botao:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .vidro-botao:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /* Vidro roxo com aro de luz lima; fechado o bastante para o texto #FEFFFC. */
+  .vidro-primario,
+  .gota {
+    --vidro-corpo: linear-gradient(180deg, rgb(129 22 224 / 0.86), rgb(104 14 186 / 0.92));
+    --vidro-reflexo: rgb(254 255 252 / 0.2);
+    --vidro-aro: linear-gradient(160deg, rgb(254 255 252 / 0.7), rgb(254 255 252 / 0.12) 45%, rgb(208 255 0 / 0.75));
+    --vidro-sombra: 0 10px 24px -12px rgb(129 22 224 / 0.75);
+    --vidro-hover: brightness(1.06);
+    color: var(--color-on-primary);
+  }
+
+  .vidro-lima {
+    --vidro-corpo: linear-gradient(120deg, rgb(208 255 0 / 0.3), rgb(208 255 0 / 0.12));
+    --vidro-aro: linear-gradient(120deg, rgb(208 255 0 / 0.8), rgb(208 255 0 / 0.25));
+  }
+
+  .vidro-perigo {
+    --vidro-corpo: linear-gradient(120deg, rgb(255 85 102 / 0.28), rgb(255 85 102 / 0.12));
+    --vidro-aro: linear-gradient(120deg, rgb(255 85 102 / 0.75), rgb(255 85 102 / 0.25));
+  }
+
+  .vidro-perigo-forte {
+    --vidro-corpo: linear-gradient(105deg, #c4162f, #9c1230);
+    --vidro-reflexo: rgb(254 255 252 / 0.18);
+    --vidro-aro: linear-gradient(120deg, rgb(255 170 180 / 0.8), rgb(255 85 102 / 0.4));
+    --vidro-hover: brightness(1.06);
+    color: var(--color-on-primary);
+  }
+
+  /* Muitas linhas de tabela: dispensa o desfoque, que pesa. */
+  td .vidro {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  /* Gota de seleção: a borda da frente chega antes da de trás, e a gota estica. */
+  .gota {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .gota[data-animar="true"] {
+    --rapido: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    --lento: 480ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+      top var(--rapido),
+      bottom var(--lento),
+      left var(--rapido),
+      right var(--lento);
+  }
+
+  .gota[data-animar="true"][data-sentido="frente"] {
+    transition:
+      top var(--lento),
+      bottom var(--rapido),
+      left var(--lento),
+      right var(--rapido);
+  }
+
+  .toast {
+    --vidro-corpo: var(--toast-base);
+    --vidro-sombra: var(--toast-sombra);
+    -webkit-backdrop-filter: blur(26px) saturate(160%);
+    backdrop-filter: blur(26px) saturate(160%);
+    animation: toastEntrar 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  /* Lente: distorce o que está atrás. Só no Chromium, único que aceita filtro SVG no fundo. */
+  .refrata .toast {
+    backdrop-filter: url(#lente-liquida) blur(9px) saturate(170%);
+  }
+
+  .toast[data-saindo="true"] {
+    animation: toastSair 200ms ease-in forwards;
+  }
+}
+
+/* ---------- Modo claro ----------
+   Mesma paleta: fundo #FEFFFC, letras pretas e roxo nos detalhes com texto.
+   O lima não tem contraste como texto no claro; fica em preenchimentos e bordas. */
+html[data-tema="claro"] {
+  color-scheme: light;
+
+  --color-canvas: #FEFFFC;
+  --color-surface: #F7F5FA;
+  --color-surface-muted: #ECE7F2;
+  --color-border: #DDD6E5;
+  --color-sidebar: #F7F5FA;
+  --color-sidebar-hover: #ECE7F2;
+  --color-sidebar-text: #000000;
+  --color-accent: #8116E0;
+  --color-on-accent: #FEFFFC;
+  --color-ink: #000000;
+  --color-ink-muted: #524B5A;
+  --color-placeholder: #6F6778;
+
+  --color-success: #5F7500;
+  --color-success-bg: #F3FFC2;
+  --color-success-text: #000000;
+  --color-success-border: #B5D633;
+
+  --color-warning: #8116E0;
+  --color-warning-bg: #F3E6FF;
+  --color-warning-text: #000000;
+  --color-warning-border: #D0A6F2;
+
+  --color-neutral: #6F6778;
+  --color-neutral-bg: #ECE7F2;
+  --color-neutral-text: #000000;
+  --color-neutral-border: #C9C0D2;
+
+  --color-danger: #C4162F;
+  --color-danger-bg: #FFE9EC;
+  --color-danger-text: #000000;
+  --color-danger-border: #F2A9B3;
+}
+
+html[data-tema="claro"] {
+  --painel-borda: rgb(129 22 224 / 0.22);
+  --vidro-corpo: linear-gradient(180deg, rgb(255 255 255 / 0.8), rgb(244 236 252 / 0.5));
+  --vidro-reflexo: rgb(255 255 255 / 0.9);
+  --vidro-aro: linear-gradient(160deg, rgb(129 22 224 / 0.22), rgb(129 22 224 / 0.12) 45%, rgb(129 22 224 / 0.45));
+  --vidro-sombra: 0 8px 20px -12px rgb(90 40 140 / 0.35);
+  --vidro-hover: brightness(0.97) saturate(1.15);
+  --painel-corpo: linear-gradient(150deg, rgb(255 255 255 / 0.78), rgb(254 255 252 / 0.6));
+  --painel-sombra: 0 20px 44px -28px rgb(90 40 140 / 0.35);
+  --lateral-corpo: rgb(254 255 252 / 0.6);
+  --toast-base: rgb(254 255 252 / 0.74);
+  --toast-sombra: 0 18px 40px -18px rgb(90 40 140 / 0.4);
+}
+
+html[data-tema="claro"] .sobre-fundo {
+  --painel-corpo: rgb(254 255 252 / 0.84);
+  --lateral-corpo: rgb(254 255 252 / 0.74);
+}
+
+html[data-tema="claro"] [role="dialog"] {
+  --painel-corpo: rgb(254 255 252 / 0.97);
+  --lateral-corpo: rgb(254 255 252 / 0.97);
+}
+
+html[data-tema="claro"] .vidro-lima {
+  --vidro-corpo: linear-gradient(120deg, rgb(208 255 0 / 0.55), rgb(230 255 130 / 0.5));
+  --vidro-aro: linear-gradient(120deg, rgb(120 150 0 / 0.7), rgb(120 150 0 / 0.3));
+}
+
+html[data-tema="claro"] .vidro-perigo {
+  --vidro-corpo: linear-gradient(120deg, rgb(255 190 200 / 0.8), rgb(255 225 230 / 0.7));
+  --vidro-aro: linear-gradient(120deg, rgb(196 22 47 / 0.6), rgb(196 22 47 / 0.25));
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
 }
 
 .font-display {
@@ -133,4 +411,34 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse,
+  .imob-animate-in,
+  .toast {
+    animation: none;
+  }
+
+  .gota[data-animar="true"],
+  .gota[data-animar="true"][data-sentido="frente"],
+  .vidro-botao {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .refrata .toast,
+  .vidro,
+  .vidro-painel,
+  .vidro-lateral {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .vidro-painel,
+  .vidro-lateral,
+  .vidro.toast {
+    background: var(--color-surface);
+  }
 }

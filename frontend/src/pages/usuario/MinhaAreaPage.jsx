@@ -78,7 +78,7 @@ export default function MinhaAreaPage() {
       ) : (
         <div className="imob-animate-in space-y-6">
           {/* Faixa de resumo pessoal */}
-          <dl className="imob-card grid divide-y divide-border/80 overflow-hidden rounded-2xl border border-border/85 bg-surface sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <dl className="vidro-painel grid divide-y divide-border/80 overflow-hidden rounded-2xl sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             <div className="p-5 sm:p-6">
               <div className="flex items-center justify-between gap-2">
                 <dt className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
@@ -86,7 +86,7 @@ export default function MinhaAreaPage() {
                 </dt>
                 <span
                   aria-hidden="true"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-primary"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-accent"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -157,7 +157,7 @@ export default function MinhaAreaPage() {
                 </dt>
                 <span
                   aria-hidden="true"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-primary"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-accent"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -180,7 +180,7 @@ export default function MinhaAreaPage() {
               <p className="mt-1 text-xs text-ink-muted">
                 <Link
                   to="/imoveis"
-                  className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+                  className="inline-flex items-center gap-1 font-semibold text-accent hover:underline"
                 >
                   <span>Explorar imóveis</span>
                   <span aria-hidden="true">→</span>
@@ -191,14 +191,14 @@ export default function MinhaAreaPage() {
 
           <div className="grid gap-6 lg:grid-cols-2">
             {/* Bloco da locação ativa */}
-            <div className="imob-card rounded-2xl border border-border/85 bg-surface p-6">
+            <div className="vidro-painel rounded-2xl p-6">
               <div className="flex items-center justify-between gap-3 border-b border-border/80 pb-4">
                 <h2 className="font-display text-lg font-semibold text-ink">
                   Locação ativa
                 </h2>
                 <Link
                   to="/minhas-locacoes"
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-primary transition-colors hover:text-primary-hover hover:underline"
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-accent transition-colors hover:underline"
                 >
                   <span>Ver todas</span>
                   <span aria-hidden="true">→</span>
@@ -241,14 +241,14 @@ export default function MinhaAreaPage() {
             </div>
 
             {/* Bloco do próximo pagamento */}
-            <div className="imob-card rounded-2xl border border-border/85 bg-surface p-6">
+            <div className="vidro-painel rounded-2xl p-6">
               <div className="flex items-center justify-between gap-3 border-b border-border/80 pb-4">
                 <h2 className="font-display text-lg font-semibold text-ink">
                   Próximo pagamento
                 </h2>
                 <Link
                   to="/meus-pagamentos"
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-primary transition-colors hover:text-primary-hover hover:underline"
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-accent transition-colors hover:underline"
                 >
                   <span>Ver histórico</span>
                   <span aria-hidden="true">→</span>

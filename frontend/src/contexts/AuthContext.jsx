@@ -128,7 +128,11 @@ export function AuthProvider({ children }) {
     setErroPerfil(null)
   }, [])
 
-  const carregando = !sessaoInicializada || (Boolean(userId) && carregandoPerfil)
+  // Com sessão ativa, só termina de carregar quando o perfil desse usuário chegou (ou falhou).
+  // Sem isso, as rotas de admin redirecionavam antes de a busca do perfil começar.
+  const perfilPendente = !erroPerfil && perfil?.user_id !== userId
+  const carregando =
+    !sessaoInicializada || (Boolean(userId) && (carregandoPerfil || perfilPendente))
   const ehAdmin = perfil?.perfil === 'admin'
 
   const valor = {

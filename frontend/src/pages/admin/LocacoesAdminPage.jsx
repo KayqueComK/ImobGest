@@ -7,6 +7,7 @@ import EstadoTela from '../../components/EstadoTela'
 import FiltroStatus from '../../components/FiltroStatus'
 import ModalConfirmacao from '../../components/ModalConfirmacao'
 import FormularioLocacao from '../../components/formularios/FormularioLocacao'
+import { useToast } from '../../contexts/ToastContext'
 import { listarImoveis } from '../../services/imoveisService'
 import {
   atualizarLocacao,
@@ -23,12 +24,12 @@ import {
 
 export default function LocacoesAdminPage() {
   const queryClient = useQueryClient()
+  const toast = useToast()
 
   const [filtroStatus, setFiltroStatus] = useState('todos')
   const [formularioAberto, setFormularioAberto] = useState(false)
   const [itemEmEdicao, setItemEmEdicao] = useState(null)
   const [itemParaExcluir, setItemParaExcluir] = useState(null)
-  const [mensagemSucesso, setMensagemSucesso] = useState('')
   const [erroFormulario, setErroFormulario] = useState('')
   const [erroExclusao, setErroExclusao] = useState('')
 
@@ -52,15 +53,31 @@ export default function LocacoesAdminPage() {
       itemEmEdicao
         ? atualizarLocacao(itemEmEdicao.id_locacao, dados, itemEmEdicao)
         : criarLocacao(dados),
-    onSuccess: () => {
+    onSuccess: (_resultado, dados) => {
       // Atualiza locações e imóveis (pois criar/encerrar locação altera o status do imóvel)
       queryClient.invalidateQueries({ queryKey: ['locacoes'] })
       queryClient.invalidateQueries({ queryKey: ['imoveis'] })
-      setMensagemSucesso(
-        itemEmEdicao
-          ? 'Locação atualizada com sucesso.'
-          : 'Locação registrada com sucesso.'
-      )
+      // Avisa a atribuição quando o contrato ativo é novo, reativado ou trocou de imóvel/inquilino
+      const houveAtribuicao =
+        dados.status === 'ativa' &&
+        (!itemEmEdicao ||
+          itemEmEdicao.status !== 'ativa' ||
+          itemEmEdicao.user_id !== dados.user_id ||
+          itemEmEdicao.id_imovel !== dados.id_imovel)
+      if (houveAtribuicao) {
+        const imovel = imoveis.find((im) => im.id_imovel === dados.id_imovel)
+        const inquilino = inquilinos.find((pes) => pes.user_id === dados.user_id)
+        toast.sucesso(
+          'Imóvel atribuído',
+          `${imovel?.endereco || 'O imóvel'} agora está com ${inquilino?.nome || 'o inquilino'}.`
+        )
+      } else {
+        toast.sucesso(
+          itemEmEdicao
+            ? 'Locação atualizada com sucesso.'
+            : 'Locação registrada com sucesso.'
+        )
+      }
       setFormularioAberto(false)
       setItemEmEdicao(null)
       setErroFormulario('')
@@ -75,7 +92,7 @@ export default function LocacoesAdminPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['locacoes'] })
       queryClient.invalidateQueries({ queryKey: ['imoveis'] })
-      setMensagemSucesso('Locação excluída com sucesso.')
+      toast.sucesso('Locação excluída com sucesso.')
       setItemParaExcluir(null)
       setErroExclusao('')
     },
@@ -87,14 +104,12 @@ export default function LocacoesAdminPage() {
   function abrirNova() {
     setItemEmEdicao(null)
     setErroFormulario('')
-    setMensagemSucesso('')
     setFormularioAberto(true)
   }
 
   function abrirEdicao(locacao) {
     setItemEmEdicao(locacao)
     setErroFormulario('')
-    setMensagemSucesso('')
     setFormularioAberto(true)
   }
 
@@ -138,7 +153,7 @@ export default function LocacoesAdminPage() {
             type="button"
             disabled={faltaPreRequisito}
             onClick={abrirNova}
-            className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(20,38,32,0.18),inset_0_1px_0_rgba(255,255,255,0.14)] transition-all hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="vidro vidro-botao vidro-primario inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
           >
             <svg
               aria-hidden="true"
@@ -176,22 +191,6 @@ export default function LocacoesAdminPage() {
           </div>
         )}
 
-      {mensagemSucesso && (
-        <div
-          role="status"
-          className="imob-animate-in flex items-center justify-between gap-3 rounded-xl border border-success-border bg-success-bg px-4 py-3 text-sm font-medium text-success-text shadow-xs"
-        >
-          <span>{mensagemSucesso}</span>
-          <button
-            type="button"
-            onClick={() => setMensagemSucesso('')}
-            className="text-xs font-semibold underline"
-          >
-            Dispensar
-          </button>
-        </div>
-      )}
-
       {formularioAberto && (
         <FormularioLocacao
           itemEmEdicao={itemEmEdicao}
@@ -228,7 +227,7 @@ export default function LocacoesAdminPage() {
               <button
                 type="button"
                 onClick={abrirNova}
-                className="rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-primary-hover"
+                className="vidro vidro-botao vidro-primario rounded-full px-4 py-2.5 text-sm font-semibold"
               >
                 Registrar primeira locação
               </button>
@@ -250,7 +249,7 @@ export default function LocacoesAdminPage() {
               mensagem="Não existem contratos com o status selecionado."
             />
           ) : (
-            <div className="imob-card overflow-x-auto rounded-2xl border border-border/85 bg-surface">
+            <div className="vidro-painel overflow-x-auto rounded-2xl">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-border/80 bg-surface-muted/55 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
@@ -266,7 +265,7 @@ export default function LocacoesAdminPage() {
                   {locacoesFiltradas.map((locacao) => (
                     <tr
                       key={locacao.id_locacao}
-                      className="transition-colors duration-150 hover:bg-canvas/65"
+                      className="transition-colors duration-150 hover:bg-ink/[0.05]"
                     >
                       <td className="px-5 py-4">
                         <p className="font-semibold text-ink">
@@ -294,7 +293,7 @@ export default function LocacoesAdminPage() {
                           <button
                             type="button"
                             onClick={() => abrirEdicao(locacao)}
-                            className="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
+                            className="vidro vidro-botao rounded-full px-3 py-1.5 text-xs font-semibold"
                           >
                             Editar
                           </button>
@@ -304,7 +303,7 @@ export default function LocacoesAdminPage() {
                               setErroExclusao('')
                               setItemParaExcluir(locacao)
                             }}
-                            className="rounded-lg border border-danger-border bg-surface px-3 py-1.5 text-xs font-semibold text-danger-text transition-colors hover:bg-danger-bg"
+                            className="vidro vidro-botao vidro-perigo rounded-full px-3 py-1.5 text-xs font-semibold"
                           >
                             Excluir
                           </button>

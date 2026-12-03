@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import AuthLayout from '../components/AuthLayout'
 import { useAuth } from '../contexts/AuthContext'
+import { useToast } from '../contexts/ToastContext'
 
 function traduzirErroCadastro(erro) {
   const mensagem = erro?.message || ''
@@ -21,6 +22,7 @@ function traduzirErroCadastro(erro) {
 // via trigger automático no banco de dados (handle_new_user).
 export default function CadastroPage() {
   const { cadastrar } = useAuth()
+  const toast = useToast()
 
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState('')
@@ -56,7 +58,9 @@ export default function CadastroPage() {
 
       // Se a confirmação de e-mail estiver desativada (recomendado em sala),
       // o Supabase já retorna uma sessão ativa e a RotaPublica redireciona para /minha-area.
-      if (!resultado?.session) {
+      if (resultado?.session) {
+        toast.sucesso('Conta criada', 'Seu cadastro no ImobGest foi concluído.')
+      } else {
         setSucesso(
           'Conta criada! Caso a confirmação de e-mail esteja ativa no projeto, verifique sua caixa de entrada antes de entrar.'
         )
@@ -107,7 +111,7 @@ export default function CadastroPage() {
             value={nome}
             onChange={(e) => setNome(e.target.value)}
             placeholder="Ex.: Maria Oliveira"
-            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_2px_rgba(27,36,32,0.03)] placeholder:text-[#8A9490]"
+            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-placeholder"
           />
         </div>
 
@@ -126,7 +130,7 @@ export default function CadastroPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="maria@exemplo.com"
-            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_2px_rgba(27,36,32,0.03)] placeholder:text-[#8A9490]"
+            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-placeholder"
           />
         </div>
 
@@ -145,7 +149,7 @@ export default function CadastroPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Crie uma senha"
-            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_2px_rgba(27,36,32,0.03)] placeholder:text-[#8A9490]"
+            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-placeholder"
           />
         </div>
 
@@ -164,14 +168,14 @@ export default function CadastroPage() {
             value={confirmarSenha}
             onChange={(e) => setConfirmarSenha(e.target.value)}
             placeholder="Repita a senha"
-            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_2px_rgba(27,36,32,0.03)] placeholder:text-[#8A9490]"
+            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-placeholder"
           />
         </div>
 
         <button
           type="submit"
           disabled={enviando}
-          className="mt-2 flex w-full items-center justify-center rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(20,38,32,0.18),inset_0_1px_0_rgba(255,255,255,0.14)] transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+          className="vidro vidro-botao vidro-primario mt-2 flex w-full items-center justify-center rounded-full px-4 py-2.5 text-sm font-semibold"
         >
           {enviando ? 'Criando conta...' : 'Cadastrar'}
         </button>
@@ -179,7 +183,7 @@ export default function CadastroPage() {
 
       <p className="mt-6 text-center text-sm text-ink-muted">
         Já possui uma conta?{' '}
-        <Link to="/login" className="font-semibold text-primary hover:underline">
+        <Link to="/login" className="font-semibold text-accent hover:underline">
           Entrar agora
         </Link>
       </p>

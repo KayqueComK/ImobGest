@@ -4,6 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#000000" />
+    <script>
+      // Define o tema antes de desenhar a página (mesma regra de TemaContext.jsx).
+      ;(function () {
+        var tema = null
+        try {
+          tema = localStorage.getItem('imobgest-tema')
+        } catch (e) {}
+        if (tema !== 'claro' && tema !== 'escuro') {
+          tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro'
+        }
+        document.documentElement.dataset.tema = tema
+      })()
+    </script>
     <title>ImobGest — Gestão de Imóveis e Locações</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

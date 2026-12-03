@@ -84,7 +84,7 @@ export default function DashboardAdminPage() {
         acao={
           <Link
             to="/admin/imoveis"
-            className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(20,38,32,0.18),inset_0_1px_0_rgba(255,255,255,0.14)] transition-all hover:bg-primary-hover"
+            className="vidro vidro-botao vidro-primario inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
           >
             <span>Gerenciar imóveis</span>
             <span aria-hidden="true">→</span>
@@ -104,7 +104,7 @@ export default function DashboardAdminPage() {
       ) : (
         <div className="imob-animate-in space-y-6">
           {/* Faixa única de indicadores operacionais (evita cartões desconexos) */}
-          <dl className="imob-card grid divide-y divide-border/80 overflow-hidden rounded-2xl border border-border/85 bg-surface sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+          <dl className="vidro-painel grid divide-y divide-border/80 overflow-hidden rounded-2xl sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
             <div className="p-5 sm:p-6">
               <div className="flex items-center justify-between gap-2">
                 <dt className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
@@ -112,7 +112,7 @@ export default function DashboardAdminPage() {
                 </dt>
                 <span
                   aria-hidden="true"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-primary"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-accent"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -140,7 +140,7 @@ export default function DashboardAdminPage() {
                 className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-surface-muted"
               >
                 <div
-                  className="h-full rounded-full bg-primary transition-all duration-300"
+                  className="h-full rounded-full bg-accent transition-all duration-300"
                   style={{ width: `${taxaOcupacao}%` }}
                 />
               </div>
@@ -153,7 +153,7 @@ export default function DashboardAdminPage() {
                 </dt>
                 <span
                   aria-hidden="true"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-primary"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-accent"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -182,7 +182,7 @@ export default function DashboardAdminPage() {
                 className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-surface-muted"
               >
                 <div
-                  className="h-full rounded-full bg-primary transition-all duration-300"
+                  className="h-full rounded-full bg-accent transition-all duration-300"
                   style={{ width: `${taxaLocacoesAtivas}%` }}
                 />
               </div>
@@ -228,7 +228,7 @@ export default function DashboardAdminPage() {
               >
                 <div
                   className={`h-full rounded-full transition-all duration-300 ${
-                    cobrancasAbertas.length > 0 ? 'bg-accent' : 'bg-success-text'
+                    cobrancasAbertas.length > 0 ? 'bg-warning' : 'bg-accent'
                   }`}
                   style={{
                     width:
@@ -250,7 +250,7 @@ export default function DashboardAdminPage() {
                 </dt>
                 <span
                   aria-hidden="true"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-primary"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-accent"
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -279,7 +279,7 @@ export default function DashboardAdminPage() {
                 className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-surface-muted"
               >
                 <div
-                  className="h-full rounded-full bg-primary transition-all duration-300"
+                  className="h-full rounded-full bg-accent transition-all duration-300"
                   style={{ width: `${taxaInquilinos}%` }}
                 />
               </div>
@@ -288,7 +288,7 @@ export default function DashboardAdminPage() {
 
           {/* Listas operacionais lado a lado */}
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="imob-card rounded-2xl border border-border/85 bg-surface p-6">
+            <div className="vidro-painel rounded-2xl p-6">
               <div className="flex items-center justify-between gap-3 border-b border-border/80 pb-4">
                 <div className="flex items-center gap-2.5">
                   <h2 className="font-display text-lg font-semibold text-ink">
@@ -300,7 +300,7 @@ export default function DashboardAdminPage() {
                 </div>
                 <Link
                   to="/admin/pagamentos"
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-primary transition-colors hover:text-primary-hover hover:underline"
+                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-accent transition-colors hover:underline"
                 >
                   <span>Ver todos</span>
                   <span aria-hidden="true">→</span>
@@ -316,7 +316,7 @@ export default function DashboardAdminPage() {
                   {cobrancasAbertas.slice(0, 5).map((pag) => (
                     <li
                       key={pag.id_pagamento_aluguel}
-                      className="-mx-2 flex items-center justify-between gap-3 rounded-xl px-2 py-3.5 transition-colors hover:bg-canvas/70"
+                      className="-mx-2 flex items-center justify-between gap-3 rounded-xl px-2 py-3.5 transition-colors hover:bg-ink/[0.05]"
                     >
                       <div className="min-w-0">
                         <p className="truncate text-sm font-semibold text-ink">
@@ -339,7 +339,7 @@ export default function DashboardAdminPage() {
               )}
             </div>
 
-            <div className="imob-card rounded-2xl border border-border/85 bg-surface p-6">
+            <div className="vidro-painel rounded-2xl p-6">
               <div className="flex items-center justify-between gap-3 border-b border-border/80 pb-4">
                 <div className="flex items-center gap-2.5">
                   <h2 className="font-display text-lg font-semibold text-ink">
@@ -351,7 +351,7 @@ export default function DashboardAdminPage() {
                 </div>
                 <Link
                   to="/admin/locacoes"
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-primary transition-colors hover:text-primary-hover hover:underline"
+                  className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-sm font-semibold text-accent transition-colors hover:underline"
                 >
                   <span>Gerenciar</span>
                   <span aria-hidden="true">→</span>
@@ -367,7 +367,7 @@ export default function DashboardAdminPage() {
                   {locacoesAtivas.slice(0, 5).map((loc) => (
                     <li
                       key={loc.id_locacao}
-                      className="-mx-2 flex items-center justify-between gap-3 rounded-xl px-2 py-3.5 transition-colors hover:bg-canvas/70"
+                      className="-mx-2 flex items-center justify-between gap-3 rounded-xl px-2 py-3.5 transition-colors hover:bg-ink/[0.05]"
                     >
                       <div className="min-w-0">
                         <p className="truncate text-sm font-semibold text-ink">

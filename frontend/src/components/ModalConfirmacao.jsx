@@ -34,12 +34,12 @@ export default function ModalConfirmacao({
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
     >
       <div
-        className="fixed inset-0 bg-sidebar/45 backdrop-blur-[3px]"
+        className="fixed inset-0 bg-black/65 backdrop-blur-[3px]"
         onClick={() => {
           if (!carregando) aoCancelar()
         }}
       />
-      <div className="imob-card-elevated imob-animate-in relative z-10 w-full max-w-md rounded-2xl border border-border/90 bg-surface p-6">
+      <div className="vidro-painel imob-animate-in relative z-10 w-full max-w-md rounded-2xl p-6">
         <div className="flex items-start gap-3.5">
           <div
             aria-hidden="true"
@@ -87,7 +87,7 @@ export default function ModalConfirmacao({
             type="button"
             disabled={carregando}
             onClick={aoCancelar}
-            className="rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-muted disabled:opacity-60"
+            className="vidro vidro-botao rounded-full px-4 py-2 text-sm font-semibold"
           >
             Cancelar
           </button>
@@ -95,7 +95,7 @@ export default function ModalConfirmacao({
             type="button"
             disabled={carregando}
             onClick={aoConfirmar}
-            className="rounded-xl bg-danger-text px-4 py-2 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(125,33,34,0.25),inset_0_1px_0_rgba(255,255,255,0.14)] transition-colors hover:bg-danger-hover disabled:opacity-60"
+            className="vidro vidro-botao vidro-perigo-forte rounded-full px-4 py-2 text-sm font-semibold"
           >
             {carregando ? 'Excluindo...' : 'Excluir definitivamente'}
           </button>

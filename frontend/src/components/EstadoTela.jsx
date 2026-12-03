@@ -14,7 +14,7 @@ export default function EstadoTela({
       <div
         role="status"
         aria-live="polite"
-        className="imob-card rounded-2xl border border-border/85 bg-surface p-6"
+        className="vidro-painel rounded-2xl p-6"
       >
         <div className="animate-pulse space-y-4">
           <div className="h-5 w-44 rounded-lg bg-surface-muted" />
@@ -36,12 +36,12 @@ export default function EstadoTela({
     return (
       <div
         role="alert"
-        className="imob-animate-in rounded-2xl border border-danger-border bg-danger-bg p-6 text-danger-text shadow-[0_1px_2px_rgba(158,42,43,0.06)]"
+        className="imob-animate-in rounded-2xl border border-danger-border bg-danger-bg p-6 text-danger-text"
       >
         <div className="flex items-start gap-3.5">
           <div
             aria-hidden="true"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-danger-border/80 bg-white/75 text-danger-text"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-danger-border/80 bg-danger-bg text-danger"
           >
             <svg
               viewBox="0 0 24 24"
@@ -61,7 +61,7 @@ export default function EstadoTela({
             <h2 className="text-base font-semibold">
               {titulo || 'Não foi possível carregar os dados'}
             </h2>
-            <p className="text-sm leading-relaxed text-danger-hover">
+            <p className="text-sm leading-relaxed text-danger-text">
               {mensagem || 'Ocorreu uma falha na comunicação com o servidor.'}
             </p>
             {aoTentarNovamente && (
@@ -69,7 +69,7 @@ export default function EstadoTela({
                 <button
                   type="button"
                   onClick={aoTentarNovamente}
-                  className="inline-flex items-center rounded-xl bg-danger-text px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-danger-hover"
+                  className="vidro vidro-botao vidro-perigo-forte inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold"
                 >
                   Tentar novamente
                 </button>
@@ -83,7 +83,7 @@ export default function EstadoTela({
 
   // Estado Vazio
   return (
-    <div className="imob-animate-in rounded-2xl border border-dashed border-border bg-surface/90 p-10 text-center shadow-[0_1px_2px_rgba(27,36,32,0.03)]">
+    <div className="vidro-painel imob-animate-in rounded-2xl p-10 text-center">
       <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-muted text-ink-muted ring-4 ring-canvas">
         <svg
           aria-hidden="true"

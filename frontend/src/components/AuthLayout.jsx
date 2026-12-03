@@ -1,11 +1,18 @@
 // Layout compartilhado para as páginas públicas de Login e Cadastro.
-export default function AuthLayout({ titulo, subtitulo, children }) {
+// `fundo` é opcional e fica atrás de todo o conteúdo.
+export default function AuthLayout({ titulo, subtitulo, fundo = null, children }) {
   return (
-    <div className="min-h-screen bg-canvas lg:grid lg:grid-cols-12">
+    <div
+      className={`relative isolate min-h-screen bg-canvas lg:grid lg:grid-cols-12 ${
+        fundo ? 'sobre-fundo' : ''
+      }`}
+    >
+      {fundo}
+
       {/* Painel institucional escuro no desktop */}
-      <section className="imob-auth-grid relative hidden border-r border-white/5 bg-sidebar px-10 py-12 text-sidebar-text lg:col-span-5 lg:flex lg:flex-col lg:justify-between">
+      <section className="relative hidden border-r vidro-lateral border-border px-10 py-12 text-sidebar-text lg:col-span-5 lg:flex lg:flex-col lg:justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_2px_10px_rgba(0,0,0,0.25)]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-on-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_2px_10px_rgba(0,0,0,0.25)]">
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
@@ -27,42 +34,46 @@ export default function AuthLayout({ titulo, subtitulo, children }) {
         </div>
 
         <div className="max-w-md space-y-6">
-          <h2 className="font-display text-3xl font-semibold leading-snug text-white">
+          <h2 className="font-display text-3xl font-semibold leading-snug text-ink">
             Imóveis, contratos e pagamentos organizados em um só lugar.
           </h2>
-          <p className="text-sm leading-relaxed text-[#C8D4CF]">
+          <p className="text-sm leading-relaxed text-ink-muted">
             Substitua planilhas dispersas por um acompanhamento claro para
             administradores e inquilinos, com permissões protegidas diretamente
             no banco de dados.
           </p>
 
           <dl className="grid grid-cols-2 gap-3.5 pt-2 text-sm">
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-              <dt className="font-semibold text-white">Administração</dt>
-              <dd className="mt-1 text-xs leading-relaxed text-[#B6C4BE]">
+            <div className="rounded-xl border border-border bg-surface p-4">
+              <dt className="font-semibold text-ink">Administração</dt>
+              <dd className="mt-1 text-xs leading-relaxed text-ink-muted">
                 Gestão de tipos, imóveis, locações e cobranças.
               </dd>
             </div>
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-              <dt className="font-semibold text-white">Inquilinos</dt>
-              <dd className="mt-1 text-xs leading-relaxed text-[#B6C4BE]">
+            <div className="rounded-xl border border-border bg-surface p-4">
+              <dt className="font-semibold text-ink">Inquilinos</dt>
+              <dd className="mt-1 text-xs leading-relaxed text-ink-muted">
                 Consulta transparente de contratos e vencimentos.
               </dd>
             </div>
           </dl>
         </div>
 
-        <p className="text-xs text-[#9BB0A7]">
+        <p className="text-xs text-ink-muted">
           Desenvolvimento Front-end · Etapa 2
         </p>
       </section>
 
       {/* Coluna do formulário */}
-      <main className="flex min-h-screen items-center justify-center px-4 py-10 sm:px-6 lg:col-span-7">
+      <main className="relative flex min-h-screen items-center justify-center px-4 py-10 sm:px-6 lg:col-span-7">
         <div className="w-full max-w-md">
           {/* Marca visível apenas no mobile */}
-          <div className="mb-6 flex items-center gap-2.5 lg:hidden">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white shadow-xs">
+          <div
+            className={`mb-6 flex w-fit items-center gap-2.5 lg:hidden ${
+              fundo ? 'vidro-painel rounded-2xl py-2 pl-2 pr-4' : ''
+            }`}
+          >
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-on-primary shadow-xs">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
@@ -82,7 +93,7 @@ export default function AuthLayout({ titulo, subtitulo, children }) {
             </span>
           </div>
 
-          <div className="imob-card-elevated imob-animate-in rounded-2xl border border-border/85 bg-surface p-7 sm:p-9">
+          <div className="vidro-painel imob-animate-in rounded-2xl p-7 sm:p-9">
             <h1 className="font-display text-2xl font-semibold text-ink">
               {titulo}
             </h1>

@@ -8,6 +8,7 @@ import FiltroStatus from '../../components/FiltroStatus'
 import ModalConfirmacao from '../../components/ModalConfirmacao'
 import FormularioImovel from '../../components/formularios/FormularioImovel'
 import { useAuth } from '../../contexts/AuthContext'
+import { useToast } from '../../contexts/ToastContext'
 import {
   atualizarImovel,
   criarImovel,
@@ -20,12 +21,12 @@ import { formatarMoeda, traduzirErroBanco } from '../../utils/formatadores'
 export default function ImoveisAdminPage() {
   const { usuario } = useAuth()
   const queryClient = useQueryClient()
+  const toast = useToast()
 
   const [filtroStatus, setFiltroStatus] = useState('todos')
   const [formularioAberto, setFormularioAberto] = useState(false)
   const [itemEmEdicao, setItemEmEdicao] = useState(null)
   const [itemParaExcluir, setItemParaExcluir] = useState(null)
-  const [mensagemSucesso, setMensagemSucesso] = useState('')
   const [erroFormulario, setErroFormulario] = useState('')
   const [erroExclusao, setErroExclusao] = useState('')
 
@@ -49,7 +50,7 @@ export default function ImoveisAdminPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['imoveis'] })
-      setMensagemSucesso(
+      toast.sucesso(
         itemEmEdicao
           ? 'Imóvel atualizado com sucesso.'
           : 'Imóvel cadastrado com sucesso.'
@@ -67,7 +68,7 @@ export default function ImoveisAdminPage() {
     mutationFn: (id) => excluirImovel(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['imoveis'] })
-      setMensagemSucesso('Imóvel excluído com sucesso.')
+      toast.sucesso('Imóvel excluído com sucesso.')
       setItemParaExcluir(null)
       setErroExclusao('')
     },
@@ -79,14 +80,12 @@ export default function ImoveisAdminPage() {
   function abrirNovo() {
     setItemEmEdicao(null)
     setErroFormulario('')
-    setMensagemSucesso('')
     setFormularioAberto(true)
   }
 
   function abrirEdicao(imovel) {
     setItemEmEdicao(imovel)
     setErroFormulario('')
-    setMensagemSucesso('')
     setFormularioAberto(true)
   }
 
@@ -128,7 +127,7 @@ export default function ImoveisAdminPage() {
             type="button"
             disabled={tiposAtivos.length === 0}
             onClick={abrirNovo}
-            className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(20,38,32,0.18),inset_0_1px_0_rgba(255,255,255,0.14)] transition-all hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="vidro vidro-botao vidro-primario inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
           >
             <svg
               aria-hidden="true"
@@ -157,22 +156,6 @@ export default function ImoveisAdminPage() {
             Tipos de Imóveis
           </Link>
           .
-        </div>
-      )}
-
-      {mensagemSucesso && (
-        <div
-          role="status"
-          className="imob-animate-in flex items-center justify-between gap-3 rounded-xl border border-success-border bg-success-bg px-4 py-3 text-sm font-medium text-success-text shadow-xs"
-        >
-          <span>{mensagemSucesso}</span>
-          <button
-            type="button"
-            onClick={() => setMensagemSucesso('')}
-            className="text-xs font-semibold underline"
-          >
-            Dispensar
-          </button>
         </div>
       )}
 
@@ -211,7 +194,7 @@ export default function ImoveisAdminPage() {
               <button
                 type="button"
                 onClick={abrirNovo}
-                className="rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-primary-hover"
+                className="vidro vidro-botao vidro-primario rounded-full px-4 py-2.5 text-sm font-semibold"
               >
                 Cadastrar primeiro imóvel
               </button>
@@ -233,7 +216,7 @@ export default function ImoveisAdminPage() {
               mensagem="Não há imóveis com o status selecionado no momento."
             />
           ) : (
-            <div className="imob-card overflow-x-auto rounded-2xl border border-border/85 bg-surface">
+            <div className="vidro-painel overflow-x-auto rounded-2xl">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-border/80 bg-surface-muted/55 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
@@ -249,7 +232,7 @@ export default function ImoveisAdminPage() {
                   {imoveisFiltrados.map((imovel) => (
                     <tr
                       key={imovel.id_imovel}
-                      className="transition-colors duration-150 hover:bg-canvas/65"
+                      className="transition-colors duration-150 hover:bg-ink/[0.05]"
                     >
                       <td className="px-5 py-4 font-semibold text-ink">
                         {imovel.endereco}
@@ -271,7 +254,7 @@ export default function ImoveisAdminPage() {
                           <button
                             type="button"
                             onClick={() => abrirEdicao(imovel)}
-                            className="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
+                            className="vidro vidro-botao rounded-full px-3 py-1.5 text-xs font-semibold"
                           >
                             Editar
                           </button>
@@ -281,7 +264,7 @@ export default function ImoveisAdminPage() {
                               setErroExclusao('')
                               setItemParaExcluir(imovel)
                             }}
-                            className="rounded-lg border border-danger-border bg-surface px-3 py-1.5 text-xs font-semibold text-danger-text transition-colors hover:bg-danger-bg"
+                            className="vidro vidro-botao vidro-perigo rounded-full px-3 py-1.5 text-xs font-semibold"
                           >
                             Excluir
                           </button>

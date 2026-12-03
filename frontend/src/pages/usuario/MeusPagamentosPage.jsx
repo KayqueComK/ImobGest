@@ -79,7 +79,7 @@ export default function MeusPagamentosPage() {
       ) : (
         <div className="imob-animate-in space-y-5">
           {/* Resumo financeiro pessoal */}
-          <dl className="imob-card grid divide-y divide-border/80 overflow-hidden rounded-2xl border border-border/85 bg-surface sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+          <dl className="vidro-painel grid divide-y divide-border/80 overflow-hidden rounded-2xl sm:grid-cols-2 sm:divide-x sm:divide-y-0">
             <div className="p-5 sm:p-6">
               <div className="flex items-center justify-between gap-2">
                 <dt className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
@@ -153,7 +153,7 @@ export default function MeusPagamentosPage() {
               mensagem="Não há parcelas com o status selecionado."
             />
           ) : (
-            <div className="imob-card overflow-x-auto rounded-2xl border border-border/85 bg-surface">
+            <div className="vidro-painel overflow-x-auto rounded-2xl">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-border/80 bg-surface-muted/55 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
@@ -168,7 +168,7 @@ export default function MeusPagamentosPage() {
                   {pagamentosFiltrados.map((pag) => (
                     <tr
                       key={pag.id_pagamento_aluguel}
-                      className="transition-colors duration-150 hover:bg-canvas/65"
+                      className="transition-colors duration-150 hover:bg-ink/[0.05]"
                     >
                       <td className="px-5 py-4">
                         <p className="font-semibold text-ink">

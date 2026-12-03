@@ -69,7 +69,7 @@ export default function FormularioImovel({
   return (
     <form
       onSubmit={handleSubmit}
-      className="imob-card imob-animate-in rounded-2xl border border-border/85 bg-surface p-6"
+      className="vidro-painel imob-animate-in rounded-2xl p-6"
       noValidate
     >
       <div className="flex items-center justify-between gap-4 border-b border-border/80 pb-4">
@@ -107,7 +107,7 @@ export default function FormularioImovel({
             required
             value={idTipoImovel}
             onChange={(e) => setIdTipoImovel(e.target.value)}
-            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_2px_rgba(27,36,32,0.03)]"
+            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink"
           >
             <option value="">Selecione um tipo...</option>
             {tiposDisponiveis.map((tipo) => (
@@ -131,7 +131,7 @@ export default function FormularioImovel({
             required
             value={status}
             onChange={(e) => setStatus(e.target.value)}
-            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_2px_rgba(27,36,32,0.03)]"
+            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink"
           >
             <option value="disponivel">Disponível</option>
             <option value="alugado">Alugado</option>
@@ -153,7 +153,7 @@ export default function FormularioImovel({
             value={endereco}
             onChange={(e) => setEndereco(e.target.value)}
             placeholder="Ex.: Rua das Flores, 240 — Apto 302, Centro"
-            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_2px_rgba(27,36,32,0.03)] placeholder:text-[#8A9490]"
+            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-placeholder"
           />
         </div>
 
@@ -173,7 +173,7 @@ export default function FormularioImovel({
             value={valor}
             onChange={(e) => setValor(e.target.value)}
             placeholder="1850.00"
-            className="imob-input tabular-nums mt-1.5 block w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_2px_rgba(27,36,32,0.03)] placeholder:text-[#8A9490]"
+            className="imob-input tabular-nums mt-1.5 block w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-placeholder"
           />
         </div>
       </div>
@@ -183,14 +183,14 @@ export default function FormularioImovel({
           type="button"
           onClick={aoCancelar}
           disabled={enviando}
-          className="rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-muted disabled:opacity-60"
+          className="vidro vidro-botao rounded-full px-4 py-2 text-sm font-semibold"
         >
           Cancelar
         </button>
         <button
           type="submit"
           disabled={enviando}
-          className="rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(20,38,32,0.18),inset_0_1px_0_rgba(255,255,255,0.14)] transition-colors hover:bg-primary-hover disabled:opacity-60"
+          className="vidro vidro-botao vidro-primario rounded-full px-5 py-2 text-sm font-semibold"
         >
           {enviando
             ? 'Salvando...'

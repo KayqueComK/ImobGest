@@ -92,7 +92,7 @@ export default function FormularioLocacao({
   return (
     <form
       onSubmit={handleSubmit}
-      className="imob-card imob-animate-in rounded-2xl border border-border/85 bg-surface p-6"
+      className="vidro-painel imob-animate-in rounded-2xl p-6"
       noValidate
     >
       <div className="flex items-center justify-between gap-4 border-b border-border/80 pb-4">
@@ -130,7 +130,7 @@ export default function FormularioLocacao({
             required
             value={idImovel}
             onChange={(e) => handleTrocaImovel(e.target.value)}
-            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_2px_rgba(27,36,32,0.03)]"
+            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink"
           >
             <option value="">Selecione um imóvel...</option>
             {imoveis.map((im) => (
@@ -153,7 +153,7 @@ export default function FormularioLocacao({
             required
             value={userId}
             onChange={(e) => setUserId(e.target.value)}
-            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_2px_rgba(27,36,32,0.03)]"
+            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink"
           >
             <option value="">Selecione um inquilino...</option>
             {inquilinos.map((pes) => (
@@ -177,7 +177,7 @@ export default function FormularioLocacao({
             required
             value={dataInicio}
             onChange={(e) => setDataInicio(e.target.value)}
-            className="imob-input tabular-nums mt-1.5 block w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_2px_rgba(27,36,32,0.03)]"
+            className="imob-input tabular-nums mt-1.5 block w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink"
           />
         </div>
 
@@ -193,7 +193,7 @@ export default function FormularioLocacao({
             type="date"
             value={dataFim}
             onChange={(e) => setDataFim(e.target.value)}
-            className="imob-input tabular-nums mt-1.5 block w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_2px_rgba(27,36,32,0.03)]"
+            className="imob-input tabular-nums mt-1.5 block w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink"
           />
         </div>
 
@@ -212,7 +212,7 @@ export default function FormularioLocacao({
             required
             value={valorMensal}
             onChange={(e) => setValorMensal(e.target.value)}
-            className="imob-input tabular-nums mt-1.5 block w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_2px_rgba(27,36,32,0.03)]"
+            className="imob-input tabular-nums mt-1.5 block w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink"
           />
         </div>
 
@@ -228,7 +228,7 @@ export default function FormularioLocacao({
             required
             value={status}
             onChange={(e) => setStatus(e.target.value)}
-            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_2px_rgba(27,36,32,0.03)]"
+            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink"
           >
             <option value="ativa">Ativa</option>
             <option value="encerrada">Encerrada</option>
@@ -242,14 +242,14 @@ export default function FormularioLocacao({
           type="button"
           onClick={aoCancelar}
           disabled={enviando}
-          className="rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-surface-muted disabled:opacity-60"
+          className="vidro vidro-botao rounded-full px-4 py-2 text-sm font-semibold"
         >
           Cancelar
         </button>
         <button
           type="submit"
           disabled={enviando}
-          className="rounded-xl bg-primary px-5 py-2 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(20,38,32,0.18),inset_0_1px_0_rgba(255,255,255,0.14)] transition-colors hover:bg-primary-hover disabled:opacity-60"
+          className="vidro vidro-botao vidro-primario rounded-full px-5 py-2 text-sm font-semibold"
         >
           {enviando
             ? 'Salvando...'

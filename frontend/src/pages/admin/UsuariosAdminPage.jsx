@@ -6,6 +6,7 @@ import EstadoTela from '../../components/EstadoTela'
 import ModalConfirmacao from '../../components/ModalConfirmacao'
 import FormularioUsuario from '../../components/formularios/FormularioUsuario'
 import { useAuth } from '../../contexts/AuthContext'
+import { useToast } from '../../contexts/ToastContext'
 import {
   atualizarPerfilUsuario,
   excluirUsuario,
@@ -18,10 +19,10 @@ import { formatarData, traduzirErroBanco } from '../../utils/formatadores'
 export default function UsuariosAdminPage() {
   const { usuario } = useAuth()
   const queryClient = useQueryClient()
+  const toast = useToast()
 
   const [itemEmEdicao, setItemEmEdicao] = useState(null)
   const [itemParaExcluir, setItemParaExcluir] = useState(null)
-  const [mensagemSucesso, setMensagemSucesso] = useState('')
   const [erroFormulario, setErroFormulario] = useState('')
   const [erroExclusao, setErroExclusao] = useState('')
 
@@ -36,7 +37,7 @@ export default function UsuariosAdminPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['perfis'] })
       queryClient.invalidateQueries({ queryKey: ['inquilinos'] })
-      setMensagemSucesso('Dados do usuário atualizados com sucesso.')
+      toast.sucesso('Dados do usuário atualizados com sucesso.')
       setItemEmEdicao(null)
       setErroFormulario('')
     },
@@ -50,7 +51,7 @@ export default function UsuariosAdminPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['perfis'] })
       queryClient.invalidateQueries({ queryKey: ['inquilinos'] })
-      setMensagemSucesso('Usuário excluído com sucesso.')
+      toast.sucesso('Usuário excluído com sucesso.')
       setItemParaExcluir(null)
       setErroExclusao('')
     },
@@ -62,7 +63,6 @@ export default function UsuariosAdminPage() {
   function abrirEdicao(pessoa) {
     setItemEmEdicao(pessoa)
     setErroFormulario('')
-    setMensagemSucesso('')
   }
 
   const perfis = consulta.data || []
@@ -75,22 +75,6 @@ export default function UsuariosAdminPage() {
         titulo="Usuários Cadastrados"
         descricao="Consulte, edite o nome/perfil ou exclua outras contas cadastradas no sistema."
       />
-
-      {mensagemSucesso && (
-        <div
-          role="status"
-          className="imob-animate-in flex items-center justify-between gap-3 rounded-xl border border-success-border bg-success-bg px-4 py-3 text-sm font-medium text-success-text shadow-xs"
-        >
-          <span>{mensagemSucesso}</span>
-          <button
-            type="button"
-            onClick={() => setMensagemSucesso('')}
-            className="text-xs font-semibold underline"
-          >
-            Dispensar
-          </button>
-        </div>
-      )}
 
       {itemEmEdicao && (
         <FormularioUsuario
@@ -122,7 +106,7 @@ export default function UsuariosAdminPage() {
         />
       ) : (
         <div className="imob-animate-in space-y-4">
-          <div className="imob-card flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/85 bg-surface px-5 py-4 text-sm">
+          <div className="vidro-painel flex flex-wrap items-center justify-between gap-3 rounded-2xl px-5 py-4 text-sm">
             <p className="tabular-nums text-ink">
               <span className="font-semibold">{perfis.length}</span> conta(s) registrada(s):{' '}
               <span className="font-semibold">{totalAdmins}</span> administrador(es) e{' '}
@@ -133,7 +117,7 @@ export default function UsuariosAdminPage() {
             </p>
           </div>
 
-          <div className="imob-card overflow-x-auto rounded-2xl border border-border/85 bg-surface">
+          <div className="vidro-painel overflow-x-auto rounded-2xl">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-border/80 bg-surface-muted/55 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
@@ -150,7 +134,7 @@ export default function UsuariosAdminPage() {
                   return (
                     <tr
                       key={pessoa.id_perfil}
-                      className="transition-colors duration-150 hover:bg-canvas/65"
+                      className="transition-colors duration-150 hover:bg-ink/[0.05]"
                     >
                       <td className="tabular-nums px-5 py-4 whitespace-nowrap text-ink-muted">
                         #{pessoa.id_perfil}
@@ -174,7 +158,7 @@ export default function UsuariosAdminPage() {
                             <button
                               type="button"
                               onClick={() => abrirEdicao(pessoa)}
-                              className="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
+                              className="vidro vidro-botao rounded-full px-3 py-1.5 text-xs font-semibold"
                             >
                               Editar
                             </button>
@@ -184,7 +168,7 @@ export default function UsuariosAdminPage() {
                                 setErroExclusao('')
                                 setItemParaExcluir(pessoa)
                               }}
-                              className="rounded-lg border border-danger-border bg-surface px-3 py-1.5 text-xs font-semibold text-danger-text transition-colors hover:bg-danger-bg"
+                              className="vidro vidro-botao vidro-perigo rounded-full px-3 py-1.5 text-xs font-semibold"
                             >
                               Excluir
                             </button>

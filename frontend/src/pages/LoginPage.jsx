@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import AuthLayout from '../components/AuthLayout'
+import FundoLogin from '../components/FundoLogin'
 import { useAuth } from '../contexts/AuthContext'
+import { useToast } from '../contexts/ToastContext'
 
 function traduzirErroLogin(erro) {
   const mensagem = erro?.message || ''
@@ -17,6 +19,7 @@ function traduzirErroLogin(erro) {
 // Página de autenticação usando formulário controlado (useState + onChange + onSubmit).
 export default function LoginPage() {
   const { entrar } = useAuth()
+  const toast = useToast()
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -35,6 +38,7 @@ export default function LoginPage() {
     setEnviando(true)
     try {
       await entrar({ email, password })
+      toast.sucesso('Login efetuado', 'Que bom ter você de volta ao ImobGest.')
       // Após entrar, o AuthContext atualiza sessão + perfil e a RotaPublica redireciona automaticamente.
     } catch (err) {
       setErro(traduzirErroLogin(err))
@@ -45,6 +49,7 @@ export default function LoginPage() {
 
   return (
     <AuthLayout
+      fundo={<FundoLogin />}
       titulo="Entrar no ImobGest"
       subtitulo="Acesse com sua conta para acompanhar imóveis, locações e pagamentos."
     >
@@ -73,7 +78,7 @@ export default function LoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="voce@exemplo.com"
-            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_2px_rgba(27,36,32,0.03)] placeholder:text-[#8A9490]"
+            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-placeholder"
           />
         </div>
 
@@ -92,14 +97,14 @@ export default function LoginPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Sua senha"
-            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-ink shadow-[0_1px_2px_rgba(27,36,32,0.03)] placeholder:text-[#8A9490]"
+            className="imob-input mt-1.5 block w-full rounded-xl border border-border bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-placeholder"
           />
         </div>
 
         <button
           type="submit"
           disabled={enviando}
-          className="mt-2 flex w-full items-center justify-center rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(20,38,32,0.18),inset_0_1px_0_rgba(255,255,255,0.14)] transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+          className="vidro vidro-botao vidro-primario mt-2 flex w-full items-center justify-center rounded-full px-4 py-2.5 text-sm font-semibold"
         >
           {enviando ? 'Entrando...' : 'Entrar'}
         </button>
@@ -109,7 +114,7 @@ export default function LoginPage() {
         Ainda não tem conta?{' '}
         <Link
           to="/cadastro"
-          className="font-semibold text-primary hover:underline"
+          className="font-semibold text-accent hover:underline"
         >
           Criar conta gratuita
         </Link>

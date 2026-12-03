@@ -83,7 +83,7 @@ export default function ImoveisUsuarioPage() {
               mensagem="Selecione outro filtro acima para ver os imóveis disponíveis."
             />
           ) : (
-            <div className="imob-card overflow-x-auto rounded-2xl border border-border/85 bg-surface">
+            <div className="vidro-painel overflow-x-auto rounded-2xl">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-border/80 bg-surface-muted/55 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
@@ -100,7 +100,7 @@ export default function ImoveisUsuarioPage() {
                     return (
                       <tr
                         key={imovel.id_imovel}
-                        className="transition-colors duration-150 hover:bg-canvas/65"
+                        className="transition-colors duration-150 hover:bg-ink/[0.05]"
                       >
                         <td className="px-5 py-4 font-semibold text-ink">
                           {imovel.endereco}

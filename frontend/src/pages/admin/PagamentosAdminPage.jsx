@@ -7,6 +7,7 @@ import EstadoTela from '../../components/EstadoTela'
 import FiltroStatus from '../../components/FiltroStatus'
 import ModalConfirmacao from '../../components/ModalConfirmacao'
 import FormularioPagamento from '../../components/formularios/FormularioPagamento'
+import { useToast } from '../../contexts/ToastContext'
 import { listarLocacoes } from '../../services/locacoesService'
 import {
   atualizarPagamento,
@@ -24,15 +25,14 @@ import {
 
 export default function PagamentosAdminPage() {
   const queryClient = useQueryClient()
+  const toast = useToast()
 
   const [filtroStatus, setFiltroStatus] = useState('todos')
   const [formularioAberto, setFormularioAberto] = useState(false)
   const [itemEmEdicao, setItemEmEdicao] = useState(null)
   const [itemParaExcluir, setItemParaExcluir] = useState(null)
-  const [mensagemSucesso, setMensagemSucesso] = useState('')
   const [erroFormulario, setErroFormulario] = useState('')
   const [erroExclusao, setErroExclusao] = useState('')
-  const [erroAcaoRapida, setErroAcaoRapida] = useState('')
 
   const consultaPagamentos = useQuery({
     queryKey: ['pagamentos'],
@@ -51,7 +51,7 @@ export default function PagamentosAdminPage() {
         : criarPagamento(dados),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['pagamentos'] })
-      setMensagemSucesso(
+      toast.sucesso(
         itemEmEdicao
           ? 'Pagamento atualizado com sucesso.'
           : 'Pagamento lançado com sucesso.'
@@ -69,11 +69,10 @@ export default function PagamentosAdminPage() {
     mutationFn: (id) => marcarPagamentoComoPago(id, dataHojeIso()),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['pagamentos'] })
-      setErroAcaoRapida('')
-      setMensagemSucesso('Pagamento marcado como pago na data de hoje.')
+      toast.sucesso('Pagamento marcado como pago na data de hoje.')
     },
     onError: (erro) => {
-      setErroAcaoRapida(traduzirErroBanco(erro))
+      toast.erro('Não foi possível marcar como pago', traduzirErroBanco(erro))
     },
   })
 
@@ -81,7 +80,7 @@ export default function PagamentosAdminPage() {
     mutationFn: (id) => excluirPagamento(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['pagamentos'] })
-      setMensagemSucesso('Lançamento de pagamento excluído com sucesso.')
+      toast.sucesso('Lançamento de pagamento excluído com sucesso.')
       setItemParaExcluir(null)
       setErroExclusao('')
     },
@@ -93,14 +92,12 @@ export default function PagamentosAdminPage() {
   function abrirNovo() {
     setItemEmEdicao(null)
     setErroFormulario('')
-    setMensagemSucesso('')
     setFormularioAberto(true)
   }
 
   function abrirEdicao(pagamento) {
     setItemEmEdicao(pagamento)
     setErroFormulario('')
-    setMensagemSucesso('')
     setFormularioAberto(true)
   }
 
@@ -141,7 +138,7 @@ export default function PagamentosAdminPage() {
             type="button"
             disabled={locacoes.length === 0}
             onClick={abrirNovo}
-            className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(20,38,32,0.18),inset_0_1px_0_rgba(255,255,255,0.14)] transition-all hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="vidro vidro-botao vidro-primario inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold"
           >
             <svg
               aria-hidden="true"
@@ -173,30 +170,6 @@ export default function PagamentosAdminPage() {
         </div>
       )}
 
-      {mensagemSucesso && (
-        <div
-          role="status"
-          className="imob-animate-in flex items-center justify-between gap-3 rounded-xl border border-success-border bg-success-bg px-4 py-3 text-sm font-medium text-success-text shadow-xs"
-        >
-          <span>{mensagemSucesso}</span>
-          <button
-            type="button"
-            onClick={() => setMensagemSucesso('')}
-            className="text-xs font-semibold underline"
-          >
-            Dispensar
-          </button>
-        </div>
-      )}
-
-      {erroAcaoRapida && (
-        <div
-          role="alert"
-          className="imob-animate-in rounded-xl border border-danger-border bg-danger-bg px-4 py-3 text-sm text-danger-text"
-        >
-          {erroAcaoRapida}
-        </div>
-      )}
 
       {formularioAberto && (
         <FormularioPagamento
@@ -233,7 +206,7 @@ export default function PagamentosAdminPage() {
               <button
                 type="button"
                 onClick={abrirNovo}
-                className="rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-primary-hover"
+                className="vidro vidro-botao vidro-primario rounded-full px-4 py-2.5 text-sm font-semibold"
               >
                 Lançar primeiro pagamento
               </button>
@@ -255,7 +228,7 @@ export default function PagamentosAdminPage() {
               mensagem="Não existem lançamentos com o status selecionado."
             />
           ) : (
-            <div className="imob-card overflow-x-auto rounded-2xl border border-border/85 bg-surface">
+            <div className="vidro-painel overflow-x-auto rounded-2xl">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-border/80 bg-surface-muted/55 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
@@ -271,7 +244,7 @@ export default function PagamentosAdminPage() {
                   {pagamentosFiltrados.map((pag) => (
                     <tr
                       key={pag.id_pagamento_aluguel}
-                      className="transition-colors duration-150 hover:bg-canvas/65"
+                      className="transition-colors duration-150 hover:bg-ink/[0.05]"
                     >
                       <td className="px-5 py-4">
                         <p className="font-semibold text-ink">
@@ -303,7 +276,7 @@ export default function PagamentosAdminPage() {
                               onClick={() =>
                                 mutacaoMarcarPago.mutate(pag.id_pagamento_aluguel)
                               }
-                              className="rounded-lg border border-success-border bg-success-bg px-3 py-1.5 text-xs font-semibold text-success-text transition-colors hover:bg-success-bg-hover disabled:opacity-60"
+                              className="vidro vidro-botao vidro-lima rounded-full px-3 py-1.5 text-xs font-semibold"
                             >
                               Marcar pago
                             </button>
@@ -311,7 +284,7 @@ export default function PagamentosAdminPage() {
                           <button
                             type="button"
                             onClick={() => abrirEdicao(pag)}
-                            className="rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
+                            className="vidro vidro-botao rounded-full px-3 py-1.5 text-xs font-semibold"
                           >
                             Editar
                           </button>
@@ -321,7 +294,7 @@ export default function PagamentosAdminPage() {
                               setErroExclusao('')
                               setItemParaExcluir(pag)
                             }}
-                            className="rounded-lg border border-danger-border bg-surface px-3 py-1.5 text-xs font-semibold text-danger-text transition-colors hover:bg-danger-bg"
+                            className="vidro vidro-botao vidro-perigo rounded-full px-3 py-1.5 text-xs font-semibold"
                           >
                             Excluir
                           </button>

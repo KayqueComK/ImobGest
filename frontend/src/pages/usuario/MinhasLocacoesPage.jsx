@@ -41,7 +41,7 @@ export default function MinhasLocacoesPage() {
           mensagem="Você ainda não possui contratos de locação registrados em seu nome."
         />
       ) : (
-        <div className="imob-card imob-animate-in overflow-x-auto rounded-2xl border border-border/85 bg-surface">
+        <div className="vidro-painel imob-animate-in overflow-x-auto rounded-2xl">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-border/80 bg-surface-muted/55 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
@@ -57,7 +57,7 @@ export default function MinhasLocacoesPage() {
               {locacoes.map((locacao) => (
                 <tr
                   key={locacao.id_locacao}
-                  className="transition-colors duration-150 hover:bg-canvas/65"
+                  className="transition-colors duration-150 hover:bg-ink/[0.05]"
                 >
                   <td className="tabular-nums px-5 py-4 whitespace-nowrap text-ink-muted">
                     #{locacao.id_locacao}
