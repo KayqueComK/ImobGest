@@ -28,6 +28,15 @@ O **ImobGest** substitui planilhas soltas e documentos separados ao centralizar 
 
 ```text
 Trabalho_FrontEnd_GP2/
+├── database/
+│   └── schema.sql                # Tabelas, índices, trigger de perfil, is_admin(), RLS e RPC
+├── docs/
+│   ├── concepcao.md              # Visão do produto, histórias e checklist da avaliação
+│   ├── design.md                 # Direção visual e paleta (Editorial Imobiliário)
+│   └── relatorio-progresso.md    # Histórico detalhado das etapas concluídas
+├── specs/
+│   ├── modelo-de-dados.md        # Definição das 5 tabelas e diagrama ER
+│   └── permissoes-e-rotas.md     # Matriz entidade × ação × perfil e mapa de rotas
 ├── frontend/
 │   ├── public/favicon.svg
 │   ├── .env.example              # Modelo das variáveis VITE_ (sem chaves reais)
@@ -50,7 +59,7 @@ Trabalho_FrontEnd_GP2/
 ## Banco de Dados e Segurança (Supabase)
 
 1. No painel do Supabase, desative a confirmação de e-mail em **Authentication → Providers → Email** (evita atingir o limite por hora do envio padrão em ambiente acadêmico).
-2. O banco utiliza **5 tabelas mínimas** (`perfis`, `tipos_imoveis`, `imoveis`, `locacoes`, `pagamentos_alugueis`), **RLS** ativo em todas elas, trigger `on_auth_user_created` (todo cadastro nasce como `usuario`), a função `is_admin()` (`SECURITY DEFINER`) e política/RPC segura (`perfis_update_admin_outros_usuarios` e `excluir_usuario_admin`) para que o administrador possa editar ou excluir outras contas sem autoexclusão e sem expor `service_role`.
+2. Execute o script comentado [database/schema.sql](database/schema.sql) no **SQL Editor**. Ele cria as **5 tabelas mínimas** (`perfis`, `tipos_imoveis`, `imoveis`, `locacoes`, `pagamentos_alugueis`), habilita **RLS** em todas elas, cria o trigger `on_auth_user_created` (todo cadastro nasce como `usuario`), a função `is_admin()` (`SECURITY DEFINER`) e política/RPC segura (`perfis_update_admin_outros_usuarios` e `excluir_usuario_admin`) para que o administrador possa editar ou excluir outras contas sem autoexclusão e sem expor `service_role`.
 3. Após cadastrar a conta que será administradora pela tela `/cadastro`, promova o primeiro `admin` manualmente no SQL Editor:
 
 ```sql
