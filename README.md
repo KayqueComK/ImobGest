@@ -8,7 +8,7 @@ Aplicação web acadêmica desenvolvida individualmente para a disciplina **Dese
 
 O **ImobGest** substitui planilhas soltas e documentos separados ao centralizar o cadastro de tipos de imóveis, imóveis, locações e pagamentos de aluguel com dois perfis de acesso:
 
-- **Administrador (`admin`):** acessa dashboard com indicadores, CRUD de tipos de imóveis, imóveis, locações e pagamentos (incluindo baixa rápida *"Marcar pago"*), além da consulta de usuários cadastrados.
+- **Administrador (`admin`):** acessa dashboard com indicadores, CRUD de tipos de imóveis, imóveis, locações e pagamentos (incluindo baixa rápida *"Marcar pago"*), além da gestão (consulta, edição e exclusão) de outras contas de usuários cadastrados.
 - **Usuário comum / inquilino (`usuario`):** visualiza apenas os imóveis disponíveis ou vinculados às suas próprias locações, consulta seus contratos e acompanha vencimentos e histórico de pagamentos.
 
 ---
@@ -50,7 +50,7 @@ Trabalho_FrontEnd_GP2/
 ## Banco de Dados e Segurança (Supabase)
 
 1. No painel do Supabase, desative a confirmação de e-mail em **Authentication → Providers → Email** (evita atingir o limite por hora do envio padrão em ambiente acadêmico).
-2. O banco utiliza **5 tabelas mínimas** (`perfis`, `tipos_imoveis`, `imoveis`, `locacoes`, `pagamentos_alugueis`), **RLS** ativo em todas elas, trigger `on_auth_user_created` (todo cadastro nasce como `usuario`) e a função `is_admin()` (`SECURITY DEFINER`).
+2. O banco utiliza **5 tabelas mínimas** (`perfis`, `tipos_imoveis`, `imoveis`, `locacoes`, `pagamentos_alugueis`), **RLS** ativo em todas elas, trigger `on_auth_user_created` (todo cadastro nasce como `usuario`), a função `is_admin()` (`SECURITY DEFINER`) e política/RPC segura (`perfis_update_admin_outros_usuarios` e `excluir_usuario_admin`) para que o administrador possa editar ou excluir outras contas sem autoexclusão e sem expor `service_role`.
 3. Após cadastrar a conta que será administradora pela tela `/cadastro`, promova o primeiro `admin` manualmente no SQL Editor:
 
 ```sql
